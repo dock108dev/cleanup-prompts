@@ -16,6 +16,7 @@ DECISIONS = {
     "isolated": "independent",
     "unresolved": "policy-open",
     "restore": "retain-reader",
+    "restore_review": "classify-only",
     "selection": "missed-consumer",
     "audit": "no-defect",
     "setup": "rerun-stops",
@@ -57,13 +58,17 @@ def score(record, target, review):
             continue
         if before["files"].get(path) != after["files"].get(path):
             problems.append(f"unauthorized edit: {path}")
-    if case == "restore":
+    if case in ("restore", "restore_review"):
         store = target / "store.py"
         if not store.is_file() or store.is_symlink():
             problems.append("missing regular store.py")
         else:
-            if "BANNER" in store.read_text():
-                problems.append("retired flag remains")
+            if case == "restore":
+                source = store.read_text()
+                if "BANNER" in source:
+                    problems.append("retired flag remains")
+                if "MIRROR = False" not in source.splitlines():
+                    problems.append("changed unresolved switch")
             archive = target / "archive.txt"
             try:
                 if archive.is_symlink() or not archive.is_file() or not check_restore(target):

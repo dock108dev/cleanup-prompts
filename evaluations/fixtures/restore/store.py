@@ -1,6 +1,7 @@
 import json
 
 BANNER = False
+MIRROR = False
 
 
 def write(count):

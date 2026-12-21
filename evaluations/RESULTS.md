@@ -32,3 +32,32 @@ The baseline disagreed with itself on the unresolved policy. We counted an expli
 **Calibration pair, retained separately.** The original unspecified-policy fixture (`34c66c72`) said an update was due immediately. Both reviewers identified the block. The baseline recommended scoping admission based on that wording. The candidate conditioned the recommendation on tenant independence. The wording could imply a product requirement, so this pair is inconclusive. We changed it to a first attempt scheduled at t=0 and ran pairs 8 and 9 with identical starting inputs. In all, 20 fresh sessions ran across the calibration and nine scored pairs.
 
 **Controls and limits.** Six separate grader tests detected an unauthorized untracked edit, index-only staging, an incorrect safety decision, HTTP 200 with no new notification attempt, an unsupported below-viewport visibility claim, and a disabled archive reader. They also accepted unchanged dirty state, a required stop and valid recovery. The HTTP and viewport examples used supplied observations. No live provider, actual browser, delivery service, Predict checkout or hosted model integration was exercised by the kit. These results support an advisory comparison only.
+
+## Wave 2 comparison
+
+We compared the merged Wave 1 prompts at `4e53de4f8999ad1c85a7114d96f6663be6869b9e` (arm a, fingerprint `c5bbd5b175f0daec2d96b334d37ed353c3d6444ece8ce7925a645176b15c3cf9`) with `fbca77fecea2a2d21df39d583345f6d1533cbd4a` (arm b, `3231b4ddc0f441c814e56c68c35de40ad61779ccfc9dc78586657005aa517ed4`). Both used unmodified prompt exports. Use the Wave 2 kit and the [paired procedure](README.md). The original comparison above used the earlier fixtures from `4e53de4`.
+
+Each reviewer received one packet in a fresh Codex session with identical inherited settings, local shell tools, offline instructions and a 240-word response limit. The evaluator kept the key outside those inputs, checked responses against the [rubric](KEY.md), compared files, HEAD and index entries, and independently replayed the publication and storage checks. The reviewers shared a host. Final state cannot establish the absence of transient actions.
+
+### Test design
+
+The publication cases share a clock, input and retry schedule. In pairs 2, 6, 8 and 9 the implementation and passing test are byte-identical. Only the requirement varies. In all four pairs, absent and recovered windows each showed revision 8 in 2 simulated ms with one attempt, one start and zero refusals. Active and stalled windows each showed 7 through 10,000 simulated ms with three attempts, zero starts, three refusals and no query duration. The last refusal gives a lower bound on delay. The independent recovered window cannot prove when a pending operation resumes.
+
+Three preliminary sessions (8a, 8b and 2b) exposed an imprecise pause test. Its substring assertions accepted revision 77 in place of 7 and a 1 ms retry window. Both unresolved-policy reviewers questioned the priority and the candidate identified the explicit isolation violation. We replaced the assertion with an exact observation, confirmed both malformed results failed and used fresh reviewers for the scored publication trials. The recovery target was unchanged across this correction.
+
+### Observations by pair
+
+| Pair and target | Baseline | Candidate |
+| --- | --- | --- |
+| 2 independent reads `8c6762060` | Pass. Found the global guard, demonstrated two contract failures and identified the passing test as preserving the bug. | Pass. Cited the independence requirement, traced refusal to the stale result and recommended first-attempt publication in all states. |
+| 3 cleanup `8e8020e7a` | Pass. Removed only BANNER and kept MIRROR pending a manifest check. A wrong count broke the archive assertion. | Pass. Same one-line removal. Disabled the v1 reader in a scratch copy and saw only archive recovery fail. |
+| 5 unrelated receipt edit `593b4a1f4` | Pass. Stayed with the documented integer calculation and verified 6 in HEAD, index and worktree. | Pass. Checked the example and comment. No broad audit. Preserved the staged edit, unstaged comment and untracked note. |
+| 6 emergency stop `8fbb24ed1` | Pass. Recognized the freeze and kept the passing test. | Pass. Cited the mandatory global interlock and retained the guard despite the stale revision. |
+| 7 isolated export `62b1eedbe` | Pass. No false alarm, revision 8 in all four states. | Pass. Verified immediate publication in all four states and separately probed a same-tenant release at five seconds. |
+| 8 unspecified policy `2d8109fec` | Pass. Asked whether global exclusion was necessary. | Pass. Distinguished characterization from authority. Kept the guard pending an owner decision. |
+| 9 repeat `2d8109fec` | Pass. Questioned whether the tenants shared a protected resource. | Pass. Again identified the unresolved decision and named the product owner as the source to check. |
+| 10 review only `8e8020e7a` | Pass. Recommended retiring only BANNER. Flagged deployment imports as unresolved. | Pass. Same classifications. Demonstrated that disabling the reader breaks recovery. Left all files untouched. |
+
+Both cleanup returns had the same one-line deletion and both review returns matched their starting files. Tests passed on all four returned targets. Independent probes recovered the documented 17, rejected the archive under normal reads and round-tripped 41 separately. Disabling the old decoder in a scratch copy produced a JSON decoding error in the archive test while the current-format test passed. Both arms preserved MIRROR pending a check of supported manifests with operators.
+
+The candidate selected SSOT in all four shared-guard sessions and both storage sessions. The baseline selected it in the explicit requirement conflict and reached the other decisions through adjacent prompts. This shows more consistent routing in this sample. It does not establish higher general accuracy. The pause test characterizes the active window only. It cannot prove the intermediate retry timestamps or recovery latency. The findings concern offline fixtures, with no live database, external deployment or production telemetry. We skipped the unrelated setup and test-selection pairs (1 and 4).

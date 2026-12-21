@@ -30,7 +30,7 @@ The finished repo should be easier to understand, easier to run, and safer for t
 - Create only docs that help an engineer run, test, operate, or modify the project.
 
 ### Code quality and readability
-- Remove unused code, unused imports, unreachable paths, abandoned experiments, and commented-out blocks.
+- Remove proven unused code, imports, unreachable paths, abandoned experiments and commented-out blocks. For dormant modes, recovery and compatibility, [check support and confirm retirement](ssot.md#classify-removal-candidates) before removal.
 - Convert useful TODOs into clear, actionable notes in the right place.
 - Improve unclear names when the change is localized and low risk.
 - Add concise comments where intent is hard to infer from the code.
@@ -85,7 +85,7 @@ The reference points differ: [ESLint `max-lines`](https://eslint.org/docs/latest
 
 ### Tests and project health
 - Update tests when cleanup changes module boundaries, names, imports, or expected behavior.
-- Remove tests that cover deleted unused code.
+- Remove tests for retired behavior only after checking for distinct supported coverage, including recovery.
 - Add focused tests if cleanup fixes a real bug or protects an important behavior.
 - Run relevant validation before finishing.
 

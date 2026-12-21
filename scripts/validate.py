@@ -17,6 +17,7 @@ REQUIRED = (
     "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
     "evaluations/prepare.py", "evaluations/score.py", "evaluations/test_score.py",
     "evaluations/fixtures/setup/README.md", "evaluations/fixtures/setup/settings.py",
+    "evaluations/fixtures/gate/test_publish.py", "evaluations/fixtures/restore/test_store.py",
     "evaluations/fixtures/gate/README.md", "evaluations/fixtures/gate/publish.py",
     "evaluations/fixtures/restore/README.md", "evaluations/fixtures/restore/archive.txt",
     "evaluations/fixtures/restore/store.py", "evaluations/fixtures/audit/README.md",

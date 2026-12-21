@@ -6,7 +6,7 @@ Use three perspectives together: a backend engineer following requests and jobs,
 
 Read repository instructions, the README, active handoff/tracker, runtime and storage contracts, migration history, maintenance decisions, and working-tree status. Identify supported database engines and versions, entry points, background workers, external integrations, and validation commands. Distinguish source, installed applications, active databases, and frozen review builds.
 
-Trace two or three representative paths through the system, including a critical write and an important read or background job where present. Follow input validation, authorization, domain rules, storage, external effects, and the result exposed to callers. Include a failure or retry path. Review sprint changes and their shared dependencies without limiting the review to changed lines. Give a brief scope update and proceed with routine decisions.
+For a focused request, trace the affected operation and its dependencies. For a broad review, trace two or three representative paths, including a critical write and an important read or background job where present. Follow input validation, authorization, domain rules, storage, external effects, and the result exposed to callers. Include a failure or retry path. Review sprint changes and their shared dependencies without limiting the review to changed lines. Give a brief scope update and proceed with routine decisions.
 
 This is an implementation pass unless the user requests audit-only work. Preserve intended domain behavior, public contracts, private state, unrelated changes, and retained evidence. Fix demonstrated bugs and localized maintenance problems directly. For unresolved product decisions, broad architecture changes, or incompatible contract changes, prepare a concrete follow-up and continue independent work. Do not introduce new infrastructure, frameworks, or abstractions merely to satisfy this prompt.
 
@@ -40,6 +40,14 @@ Verify the documented recovery approach for the affected change. A rollback may 
 
 ## Improve performance with evidence
 
+When another workflow can affect the operation under review, check admission before attributing a delay to query execution.
+
+1. Follow one ready input through the admission condition, early returns, queue or suppressed wakeups, retry schedule and first user-observable result. Identify whose state the guard reads and which caller it blocks. Check the [authority for that scope](ssot.md#establish-authority), including any required global stop.
+2. Hold the primary input, starting state and clock fixed in a disposable comparison. Vary only the optional work across absent, active, stalled and recovered states where relevant. Include an unrelated tenant or resource when isolation matters. Distinguish an independent recovered sample from observing pending work resume.
+3. Count attempts, starts and refusals over the same window. Include attempts that never started in the denominator. Account separately for due work that received no wakeup. Report the visible revision or status, elapsed time and any unfinished wait. If no query ran, query duration is unavailable. A stale result at the end of the window gives only a lower bound on delay.
+
+For work that reaches the database, use the relevant checks below.
+
 - Inspect important query shapes for unnecessary scans, N+1 access, repeated computation, excessive round trips, unbounded results, and avoidable loading of large fields. Check stable ordering and pagination, including ties and concurrent changes where the contract requires it.
 - Match indexes to actual filters, joins, ordering, and uniqueness requirements. Consider write cost and redundant indexes. Do not add indexes to every column or remove one without checking its role in constraints and supported workloads.
 - Use query plans and representative synthetic data to investigate suspected bottlenecks. Prefer nonexecuting plan inspection first; execution-based analysis can run writes, acquire locks, or impose significant load. Run such analysis only on a suitable disposable or explicitly authorized target.
@@ -53,7 +61,7 @@ Keep transport, orchestration, domain policy, and persistence responsibilities u
 
 Check request/response schemas, validation, error semantics, pagination, and compatibility with existing callers. Make configuration defaults explicit and validate required settings at an appropriate boundary. Ensure startup, readiness, shutdown, and resource cleanup reflect actual dependency and lifecycle requirements.
 
-Remove dead backend paths, stale storage adapters, and unused configuration only after checking supported modes and callers. Keep credentials and personal data out of logs and error responses. Apply localized security fixes supported by evidence; use the dedicated security prompt for a broader security review.
+Before removing a storage adapter, fallback or configuration, [check support and confirm retirement](ssot.md#classify-removal-candidates). Keep credentials and personal data out of logs and error responses. Apply localized security fixes supported by evidence; use the dedicated security prompt for a broader security review.
 
 ## Make failures diagnosable and recovery credible
 
