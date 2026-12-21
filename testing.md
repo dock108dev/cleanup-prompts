@@ -2,7 +2,7 @@
 
 Strengthen meaningful protection, prune unsupported assertions, and choose the smallest useful verification. Explain what could break, which test would catch it, and what remains unproven. A smaller suite with the same meaningful protection can be a successful result.
 
-Follow the [playbook](playbook.md) for scope, audit-only mode, preservation, authorization, and stopping. Use the [CI prompt](ci.md) when implementing workflow reporting; this prompt owns test-value review. Do not expand a targeted cleanup into an unsolicited rewrite of the entire suite.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Use the [CI prompt](ci.md) for workflow reporting when requested. Do not expand a targeted cleanup into an unsolicited rewrite of the entire suite.
 
 ## 1. Establish behavior and independent expectations
 
@@ -10,7 +10,21 @@ Start with requirements, supported workflows, documented contracts, and relevant
 
 For changed behavior, distinguish an intended contract change from a regression. A failing assertion is evidence to investigate, not permission to replace its expected value with the new output. When requirements conflict or an oracle is uncertain, explain the competing expectations and the evidence needed to resolve them; continue independent work.
 
-Inventory every in-scope test case, including meaningful parameterized cases. Group cases with the same purpose for reporting, but inspect their assertions and setup rather than inferring value from names. Compare collected tests with the tests CI actually runs; identify disabled, skipped, quarantined, excluded, and never-discovered cases. For a full audit, cover the entire suite. If coverage is sampled or incomplete, state exactly what was reviewed and leave the remainder unverified; do not claim every test was audited.
+### Reconcile audit coverage
+
+For a full audit, start with the runner's collected IDs across the suite. For a narrower audit, identify the requested population and exclusions. Keep the candidate, command, runtime or matrix variant, module, concrete class, method and parameter identity. Trace inherited and generated cases to their actual setup and assertions while retaining each runnable ID. A same-file name match can miss inheritance or conflate classes.
+
+Report each population separately. Give counts against the relevant known denominator and exact exceptions or a traceable group with its member IDs. Mark unknown counts **unknown**, explain the missing evidence and leave that scope unverified.
+
+| Evidence | Reconciliation |
+| --- | --- |
+| Discovery | List unique collected IDs by context. Record collection failures, exclusions, disabled and expected but undiscovered cases separately. |
+| Mapping | Compare the union of mapped IDs with collection in both directions. Report missing IDs, stale extras, collisions and ambiguous matches. Count only unambiguous links to collected IDs as mapped. An audit-map gap says nothing by itself about CI omission. |
+| Assertion review | Record the IDs whose setup, parameters and assertions were actually inspected against an independent expectation. State reviewed versus in-scope collected, unreviewed groups and any sample method or bounds. Group shared checks only where the inputs and expectations were covered. |
+| Selection | For each local or PR plan, compare selected IDs or expanded targets with independently expected consumers. Separate misses, extra work, intentional exclusions and unresolved expansion. A full audit [probes existing selectors](ci.md#probe-existing-selectors) even without planner changes. |
+| Execution | Match current runner results to the corresponding plan. Report executed IDs against selected IDs, passes, failures, runner skips with reasons, cancellations, missing results and unexpected executions. Keep cached evidence and retries distinct. Never infer execution from discovery or selection. |
+
+These sets can overlap without containing one another. A selected case can be skipped, a mapped case can be unreviewed, and an unmapped case can run. Report the original gaps separately from any reconciliation you performed. A sample cannot establish full assertion coverage. Keep ordinary cleanup on the affected checks in section 4.
 
 ## 2. Evaluate each case's value
 
@@ -39,7 +53,7 @@ Treat pruning as a first-class outcome, with evidence rather than a deletion quo
 
 Before consolidation/removal, identify surviving tests for each required behavior, or cite why the requirement is obsolete. Do not replace distinct historical regressions with one generic happy-path test. Remove dead fixtures/helpers only within scope and after checking remaining uses. A passing suite after deletion does not prove retained protection. Do not impose arbitrary deletion counts, test-line reductions, or test-to-source ratios as gates.
 
-Use a compact review map in the existing testing/CI documentation or the requested audit report:
+Use a compact review map in the handoff or an authorized report.
 
 | Behavior / scenario | Test reference(s) | Why it matters / plausible defect | Assertion and boundary evidence | Disposition / gap |
 | --- | --- | --- | --- | --- |
@@ -106,7 +120,7 @@ Qualify the selector with bounded disposable examples: a leaf change, a shared d
 
 ## 5. Explain results at a glance
 
-When CI is in scope, implement the [CI summary requirements](ci.md) in the actual workflow/reporting path. A chat explanation alone does not satisfy a request for CI summaries. Lead with **What was tested and why it matters**, before counts and coverage:
+Implement the [CI summary requirements](ci.md) in the actual workflow or reporter when the user requests reporting changes. Verify its emitted output. In an audit describe gaps in the handoff. A selector or test repair leaves unrelated reporting untouched. Lead with **What was tested and why it matters**, before counts and coverage:
 
 | Behavior checked | Actual result | Why it matters | Evidence / limit |
 | --- | --- | --- | --- |

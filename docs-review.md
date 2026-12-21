@@ -2,7 +2,9 @@
 
 Prove that readers can find the current instructions, follow them in the supported environment, and recognize the expected outcome. Start with one real reader task. Use that task to calibrate the review, then cover the supported journeys and the maintained documentation that explains them.
 
-Use this playbook for a requested full documentation review. Record the target revision, relevant local changes, supported versions and environments, publication surfaces, and whether repairs are in scope. Follow the shared [cleanup playbook](playbook.md) for working state, authorization, and verification. Use [documentation cleanup](docs.md) for focused edits.
+Use this playbook for a requested full documentation review. Record the target revision, relevant local changes, supported versions and environments, publication surfaces, and whether repairs are in scope. Use [documentation cleanup](docs.md) for focused edits.
+
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
 Record the [installed prompt revision and fingerprint](README.md#verify-the-installed-or-proposed-bundle) alongside the target revision and relevant local differences in each pilot or evidence record.
 

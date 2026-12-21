@@ -76,7 +76,7 @@ A clean working tree triggers bounded triage by default, not an unsolicited whol
 - [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.
 - [Next Steps reconciliation](next_steps.md): reconcile an identified planning document with completed and remaining work.
 
-You can use these prompts individually. While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Functional correctness, security, and recovery checks for existing frontend behavior remain in scope when relevant.
+You can use these prompts individually. The [same edit and preservation rules](playbook.md#scope-and-mode) apply through either route. An audit leaves files and staging untouched. A focused repair preserves unrelated work, including future tasks and retained evidence. While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Functional correctness, security, and recovery checks for existing frontend behavior remain in scope when relevant.
 
 CI improvements compare feedback time and compute use; another project's savings are not a target for yours. Test pruning needs evidence that useful protection remains. These prompts do not install a selector, change repository settings, or establish savings merely by being updated.
 

@@ -2,7 +2,9 @@
 
 For every supported user-facing flow, prove which operation ran, which exact data and rules produced its outcome, and how long each stage took from intake to the screen. Give each logical operation one durable process ID. Account for every product data set, including shared inputs, historical versions, and derived copies.
 
-Use this playbook when asked to run or extend a full SSOT review. The target repository supplies its product behavior, environments, and required checks. Record the candidate, relevant working changes, environment, scope, and whether the assignment includes repairs. Use the [cleanup playbook](playbook.md) for authorization and working-state rules. Use [SSOT enforcement](ssot.md) when repairing competing owners or implementations.
+Use this playbook when asked to run or extend a full SSOT review. The target repository supplies its product behavior, environments, and required checks. Record the candidate, relevant working changes, environment, scope, and whether the assignment includes repairs. Use [SSOT enforcement](ssot.md) when repairing competing owners or implementations.
+
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
 Record the [installed prompt revision and fingerprint](README.md#verify-the-installed-or-proposed-bundle) alongside the target revision and relevant local differences in each pilot or evidence record.
 

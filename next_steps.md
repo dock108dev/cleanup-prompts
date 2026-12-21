@@ -1,6 +1,6 @@
 Clean up the specified Next Steps document for this project
 
-Keep this pass scoped to that document and its associated repository documentation.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Limit associated documentation changes to those needed and authorized for this request.
 
 The intended structure is:
 - **Repository docs explain what exists:** completed work, decisions, operating instructions, limitations, and verification evidence.
@@ -8,7 +8,9 @@ The intended structure is:
 
 Read the project’s repository instructions, current requirements, active plan, implementation status, and relevant evidence before editing. Establish the completion goal from those sources and preserve the agreed scope.
 
-While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Remove those items from the active execution plan rather than carrying archived design requirements forward as completion gates. Preserve relevant functional correctness, security, and recovery work for existing frontend behavior.
+Keep unrelated entries, order, IDs, dependencies and owner edits intact. Excluding design work from the present assignment leaves approved future design tasks in place. Do not promote archived ideas into current gates.
+
+Remove an in-scope entry only with evidence of completion (including required verification), explicit retirement or supersession by an identified replacement carrying its outstanding obligations. Cite the evidence and replacement where applicable. Preserve uncertain entries and explain the specific status question. A targeted reconciliation ends after the authorized entries are resolved and checked.
 
 **1. Move completed work into repository docs**
 
@@ -16,11 +18,11 @@ For each completed slice, move its useful information into the appropriate exist
 
 Preserve relevant decisions, usage instructions, and limitations. Once that information is properly documented, remove the completed slice from Next Steps.
 
-Resolve duplicated, stale, and superseded material.
+Use the same evidence rule for apparently stale or duplicate entries.
 
 If implementation is finished but required verification remains, document the completed implementation in the repo and keep only the outstanding verification work in Next Steps.
 
-**2. Rewrite Next Steps as the complete remaining execution plan**
+**2. Rebuild the remaining plan only when requested**
 
 Include:
 - The defined completion goal.
@@ -37,13 +39,11 @@ For each remaining slice, specify:
 - **Completion checks:** observable conditions that establish the slice is finished.
 - **Deliverables:** code, documentation, or evidence required at closeout.
 
-Preserve existing slice IDs where practical. Include all required implementation, integration, verification, and delivery work through the defined goal. Put optional future ideas in the repository backlog. Assign owner feedback and acceptance actions to the owner.
+Preserve existing slice IDs where practical. Include all required implementation, integration, verification, and delivery work through the defined goal. Move future ideas only when backlog reorganization is requested. Assign owner feedback and acceptance actions to the owner.
 
 **3. Handle a project with no remaining engineering work**
 
-When all required engineering work is complete, reduce Next Steps to a short status such as:
-
-“All implementation and required engineering verification are complete against the defined requirements. Awaiting your feedback.”
+When the entire plan is in scope and evidence accounts for every entry, summarize completed engineering without dropping future or unrelated tasks. State exactly which implementation and verification milestones are complete.
 
 Link to the relevant requirements, verification, and review instructions. If a specific owner acceptance or release decision remains, state that action precisely.
 
@@ -53,7 +53,7 @@ Use completion language supported by the evidence. Record unresolved discrepanci
 
 Check document links, consistency, and any existing documentation validation. Keep this pass focused on documentation.
 
-Report:
+Report the applicable outcomes.
 - Which documents changed.
 - Where completed material now lives.
 - Remaining slices and their assigned engineer types.
