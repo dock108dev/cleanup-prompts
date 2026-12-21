@@ -38,6 +38,20 @@ class BundleValidationTests(unittest.TestCase):
         errors = self.write_readme("See [guide][guide].\n\n[guide]: missing.md\n")
         self.assertTrue(any("broken local link" in e for e in errors))
 
+    def test_playbook_links_require_guidance_in_the_export(self):
+        playbook = self.root / "playbook.md"
+        header = "## Scope\n\nSee [audit](#audit-rules).\n\n"
+        rule = "## Audit rules\n\nKeep the original intact.\n"
+        playbook.write_text(header + rule)
+        self.assertEqual(self.write_readme("[Rules](playbook.md#audit-rules)\n"), [])
+        for missing in ("", "## Audit rules\n", "```md\n" + rule + "```\n"):
+            with self.subTest(contents=missing):
+                playbook.write_text(header + missing + "## Other\n\nDifferent rule.\n")
+                self.assertEqual(validate(self.root), [
+                    "README.md: missing or empty playbook section: playbook.md#audit-rules",
+                    "playbook.md: missing or empty playbook section: #audit-rules",
+                ])
+
     def test_link_cannot_depend_on_sibling_checkout(self):
         errors = self.write_readme("[Other project](../other/README.md)\n")
         self.assertTrue(any("link leaves the bundle" in e for e in errors))

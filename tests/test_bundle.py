@@ -12,6 +12,18 @@ from scripts.validate import LINK, REQUIRED, markdown_prose
 
 
 class DistributionTests(unittest.TestCase):
+    def test_feedback_template_is_discoverable(self):
+        name = ".github/ISSUE_TEMPLATE/prompt-feedback.md"
+        guide = markdown_prose((ROOT / "CONTRIBUTING.md").read_text())
+        self.assertIn(name, LINK.findall(guide))
+        template = (ROOT / name).read_text()
+        self.assertTrue(template.startswith("---\n"))
+        metadata, body = template[4:].split("\n---\n", 1)
+        for field in ("name", "about"):
+            self.assertRegex(metadata, rf"(?m)^{field}: \S")
+        self.assertIn("https://github.com/dock108dev/cleanup-prompts/security/policy",
+                      LINK.findall(markdown_prose(body)))
+
     def test_standalone_prompts_link_to_shared_scope(self):
         catalog = (ROOT / "README.md").read_text().split("## Prompt catalog")[1].split("## Boundaries")[0]
         prompts = [name for name in LINK.findall(catalog) if name.endswith(".md") and "pilot" not in name]
