@@ -11,6 +11,8 @@ Treat breadth and permission to edit as separate choices. Carry forward the user
 | “Run broader cleanup” or “clean up the whole repo” | Named subsystem or entire repository, as requested | Implement supported cleanup and verify it |
 | “Full audit,” “review only,” or “no edits” | Entire repository for a full audit; otherwise the requested scope | Inspect and report; do not edit source or configuration |
 | “Full audit and fix the findings” | Entire repository | Review applicable areas and implement supported in-scope fixes |
+| “Full SSOT review” | Every supported user-facing flow and product data set in the requested target | Follow the [SSOT review playbook](ssot-review.md). Apply supported repairs when requested |
+| “Full documentation review” | Supported reader tasks and maintained documentation in the requested target | Follow the [documentation review playbook](docs-review.md). Apply supported repairs when requested |
 
 An explicitly named prompt, directory, issue, or subsystem narrows the work unless the user says otherwise. A larger scope expands coverage, not permission to change product behavior or perform external actions.
 
