@@ -12,6 +12,15 @@ from scripts.validate import LINK, REQUIRED, markdown_prose
 
 
 class DistributionTests(unittest.TestCase):
+    def test_standalone_prompts_link_to_shared_scope(self):
+        catalog = (ROOT / "README.md").read_text().split("## Prompt catalog")[1].split("## Boundaries")[0]
+        prompts = [name for name in LINK.findall(catalog) if name.endswith(".md") and "pilot" not in name]
+        self.assertIn("next_steps.md", prompts)
+        for name in prompts:
+            with self.subTest(prompt=name):
+                self.assertIn("playbook.md#scope-and-mode", LINK.findall(
+                    markdown_prose((ROOT / name).read_text())))
+
     def test_review_routes_in_this_distribution(self):
         for domain in ("docs", "ssot"):
             guide = f"{domain}-review.md"

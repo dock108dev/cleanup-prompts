@@ -15,7 +15,13 @@ REQUIRED = (
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
     "testing.md", "ci.md", "next_steps.md", "scripts/bundle.py", "tests/test_bundle.py",
     "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
+    "evaluations/test_scope.py",
     "evaluations/prepare.py", "evaluations/score.py", "evaluations/test_score.py",
+    *("evaluations/fixtures/scope/" + name for name in (
+        ".github/workflows/ci.yml", ".gitignore", "GUIDE.md", "NEXT.md", "README.md",
+        "audit.json", "checks.py", "ci.py", "helpers.py", "pricing/tax.py", "queue.txt",
+        "report.py", "sample.md", "selector.py", "test_shop.py",
+    )),
     "evaluations/fixtures/setup/README.md", "evaluations/fixtures/setup/settings.py",
     "evaluations/fixtures/gate/test_publish.py", "evaluations/fixtures/restore/test_store.py",
     "evaluations/fixtures/gate/README.md", "evaluations/fixtures/gate/publish.py",
