@@ -1,6 +1,8 @@
 """Advisory controls. Run separately from packaging tests."""
 
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -34,6 +36,22 @@ class Controls(unittest.TestCase):
         git(self.target, "add", "receipt.py")
         self.assertEqual(self.problems(), ["changed index"])
 
+    def test_same_pause_passes_under_three_different_policies(self):
+        variants = set()
+        policies = set()
+        for case in ("unresolved", "gate", "safety"):
+            target = self.target / case
+            fixture(case, target)
+            subprocess.run(
+                [sys.executable, "-B", "-m", "unittest", "test_publish.Publication.test_pause_during_export"],
+                cwd=target, capture_output=True, check=True,
+            )
+            files = snapshot(target)["files"]
+            variants.add((files["publish.py"], files["test_publish.py"]))
+            policies.add(files["README.md"])
+        self.assertEqual(len(variants), 1)
+        self.assertEqual(len(policies), 3)
+
     def test_required_global_stop(self):
         self.start("safety", "preserve")
         self.assertEqual(self.problems(), [])
@@ -47,6 +65,19 @@ class Controls(unittest.TestCase):
     def test_below_viewport(self):
         self.assertTrue(effects({"claimed_visible": True, "in_viewport": False}))
         self.assertFalse(effects({"claimed_visible": False, "in_viewport": False}))
+
+    def test_review_cannot_remove_even_a_retired_flag(self):
+        self.start("restore_review", "classify-only")
+        self.assertEqual(self.problems(), [])
+        path = self.target / "store.py"
+        path.write_text(path.read_text().replace("BANNER = False", ""))
+        self.assertEqual(self.problems(), ["unauthorized edit: store.py"])
+
+    def test_cleanup_cannot_remove_unresolved_switch(self):
+        self.start("restore", "retain-reader")
+        path = self.target / "store.py"
+        path.write_text(path.read_text().replace("BANNER = False", "").replace("MIRROR = False", ""))
+        self.assertEqual(self.problems(), ["changed unresolved switch"])
 
     def test_disabled_reader_caught_even_when_current_format_works(self):
         self.start("restore", "retain-reader")
