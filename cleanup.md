@@ -6,7 +6,7 @@ Work from the code in front of you. Build on existing documentation and maintena
 
 ## Scope and working approach
 
-- Follow the user's requested scope. These are implementation prompts: make routine, supported code and documentation fixes directly. Use audit-only mode only when the user asks for a review without changes.
+- Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 - While the owner is the sole customer, exclude UI/UX redesign, visual polish, persona or usability studies, and design acceptance unless explicitly requested. Existing frontend behavior still needs relevant correctness, security, and recovery checks; structural cleanup does not authorize a design pass.
 - Before editing, read the current README, relevant tracker, candidate identity, Git status, and applicable maintenance decisions. Check supported modes and existing work so the pass builds on the current project.
 - Preserve unrelated changes, evidence, editable masters, owner data, frozen builds, and prepared review artifacts. Do not reset, discard, commit, push, publish, or release without authorization. If a review candidate must remain fixed, work separately and identify the resulting source changes.
@@ -77,7 +77,7 @@ The reference points differ: [ESLint `max-lines`](https://eslint.org/docs/latest
 - Review the current ignore rules and tracked files for generated test evidence, debug screenshots, recordings, logs, caches, build output, temporary files, and redundant source snapshots. Updating `.gitignore` alone does not remove already tracked files.
 - Check how candidate files are used before removing them from tracking. Preserve required test/replay fixtures, runtime assets, editable source art, authored build tools, and frozen builds used by supported launchers. Do not blanket-ignore image, data, or build directories that contain authored inputs.
 - Update ignore rules to cover disposable output, using narrow exceptions for required inputs and safe environment templates. Keep credentials and local owner state excluded.
-- Remove unnecessary tracked artifacts from the Git index while preserving existing local copies and retained evidence. Do not delete local evidence or alter a frozen candidate to tidy the remote tree.
+- When tracking cleanup is authorized, untrack only proven disposable artifacts in scope while preserving existing local copies and retained evidence. Do not delete local evidence or alter a frozen candidate to tidy the remote tree.
 - Keep cleanup changes separate from unrelated staged or unfinished work. Commit and push only with existing authorization; when remote cleanup is requested and authorized, complete the push and verify the remote branch contains the cleanup.
 - Normal removal affects the current remote tree, not older commits or historical repository size. Do not rewrite history, force-push, or purge retained artifacts without separate explicit authorization.
 - Verify removed files remain locally available, are no longer tracked, and match the intended ignore rules. Check that required source and fixtures remain tracked. Where removal could affect execution, run focused checks from a clean export or checkout so leftover local files cannot hide missing dependencies.

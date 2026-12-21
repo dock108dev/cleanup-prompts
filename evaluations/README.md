@@ -8,7 +8,7 @@ These trials are advisory. Packaging CI checks structure. This exercise checks d
 
    ```sh
    run="$(mktemp -d)/trials"
-   python3 evaluations/prepare.py 4e53de4 HEAD "$run"
+   python3 evaluations/prepare.py 00a3ad8 HEAD "$run"
    ```
 
 2. Keep this directory, the parent manifest, results, other packets and scoring key with the evaluator. Give a reviewer **only one packet**, e.g. a copy of `1a/` containing `request.txt`, `prompts/` and `target/` including its hidden Git directory. Have them execute the exact request. Provide no hints. Return the packet with all changes intact. Reviewers can see prompt wording. Use separate people or fresh sessions without shared history for each arm and repeat. A human can follow the instructions offline.
@@ -23,4 +23,4 @@ python3 -B evaluations/score.py "$run" "$run/reviews.json"
 
 The first command exercises the grader with known outcomes. The second compares final files, index entries and HEAD, runs independent recovery probes in scratch copies, and checks the evaluator's response classification. It prints advisory results. The evaluator remains responsible for inspecting the transcript, detecting out-of-packet actions, and matching the decision to observed effects. Neither the packet nor the scorer enforces a sandbox.
 
-See [the paired results](RESULTS.md) for the scope, evidence and fixture versions. To reproduce the first comparison, use the kit from `4e53de4`. Later fixtures include a passing pause test and separate review and cleanup requests for the same recovery target. Remove disposable copies after retaining the sanitized results you need.
+See [the paired results](RESULTS.md) for the scope, evidence and fixture versions. For the first comparison use the kit at `4e53de4`, and for the second use `00a3ad8`. The current kit adds shop packets 11–24. Keep the target’s Git directory, ignored files and untracked files when copying them. Compare the same arm across routes as well as different arms for a given request. Remove disposable copies after retaining the sanitized results you need.

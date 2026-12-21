@@ -2,21 +2,21 @@
 
 ## Scope and mode
 
-Treat breadth and permission to edit as separate choices. Carry forward the user's explicit scope and existing authorization.
+Apply these rules whether the user starts with the coordinator or a standalone prompt. The request defines both breadth and permission to edit. Carry forward existing authorization. Instructions to implement, remove, document or report apply only within that boundary. Selecting another prompt adds expertise without expanding permission.
 
 | Request | Breadth | Action |
 | --- | --- | --- |
 | “Run the cleanup harness” or “run the relevant cleanup prompts” | Local staged, unstaged, and relevant untracked changes, plus affected callers, contracts, tests, and docs | Implement supported cleanup and verify it |
 | “Run cleanup for this branch” | Branch changes against the identified base, plus local changes and affected paths | Implement supported cleanup and verify it |
 | “Run broader cleanup” or “clean up the whole repo” | Named subsystem or entire repository, as requested | Implement supported cleanup and verify it |
-| “Full audit,” “review only,” or “no edits” | Entire repository for a full audit; otherwise the requested scope | Inspect and report; do not edit source or configuration |
+| “Full audit,” “review only,” or “no edits” | Entire repository for a full audit; otherwise the requested scope | Inspect and report without changing target files or the Git index |
 | “Full audit and fix the findings” | Entire repository | Review applicable areas and implement supported in-scope fixes |
 | “Full SSOT review” | Every supported user-facing flow and product data set in the requested target | Follow the [SSOT review playbook](ssot-review.md). Apply supported repairs when requested |
 | “Full documentation review” | Supported reader tasks and maintained documentation in the requested target | Follow the [documentation review playbook](docs-review.md). Apply supported repairs when requested |
 
 An explicitly named prompt, directory, issue, or subsystem narrows the work unless the user says otherwise. A larger scope expands coverage, not permission to change product behavior or perform external actions.
 
-While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Do not revive archived design plans or use them as completion gates. Preserve existing application behavior and verify functional correctness, security, and recovery where the change requires it, including frontend behavior.
+While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Excluding work from this pass leaves active and future tasks intact. Do not revive archived design plans or use them as completion gates. Preserve existing application behavior and verify functional correctness, security, and recovery where the change requires it, including frontend behavior.
 
 For a clean working tree with no requested range, perform a bounded read-only triage of repository instructions, manifests, workflows, documented checks, and obvious inconsistencies. Report that there is no local diff. Do not silently audit the whole repository, select an arbitrary previous commit, or manufacture edits. If evidence identifies a concrete routine cleanup within that triage, explain it and apply it in cleanup mode.
 
@@ -24,6 +24,7 @@ For a clean working tree with no requested range, perform a bounded read-only tr
 
 - Resolve the target directory from the request and current workspace. Ask only if the target is genuinely ambiguous. Read applicable `AGENTS.md` files, including nested instructions before touching those paths.
 - Inspect branch, status, staged and unstaged diffs, relevant untracked files, and any existing merge/rebase state. Deleted and renamed files count. Record enough of the starting state to distinguish existing work from this pass; do not dump sensitive file contents.
+- Identify relevant ignored or local evidence and document-shaped inputs as well as tracked files. Check consumers and retention rules before changing contents, tracking or ignore rules. For relevant dirty files and byte-sensitive inputs, compare the original file hashes and index entries with the final state, including staged and unstaged versions of the same file. Keep sensitive contents local.
 - For branch scope, identify the requested or repository-configured base and merge base. State the exact comparison. Do not assume `HEAD~1`, a branch named `main`, or that the tracking branch is the review base. If no reliable base exists, ask for it while doing independent inspection.
 - Read the target's requirements, relevant plan, manifests, scripts, workflows, and available validation evidence. Derive commands from those sources, not from a universal language checklist. Inspect command side effects and runtime targets before running them.
 - Identify impacted behavior beyond changed lines without widening the pass to unrelated subsystems. If Git or required evidence is unavailable, describe the limit and use the available files; never present a fabricated diff-based review.
@@ -41,7 +42,7 @@ Consider every catalog entry for applicability, but read full instructions only 
 | [Security](security.md) | Trust boundaries, permissions, input handling, secrets, dependency changes, browser/native boundaries, or security review |
 | [Sources of truth](ssot.md) | Duplicated rules or configuration, conflicting ownership, parallel implementations, or a single decision that can gate another workflow. Also select for proposed removal of compatibility, recovery or apparently dormant paths |
 | [Test value, pruning, and selection](testing.md) | Tests or tested behavior affected by the scope, requested pruning, wasteful local execution, test-quality/tooling review, or a full audit; inspect independent contracts, assertion value, and available selection tools |
-| [CI design and efficiency](ci.md) | Workflows, build/test tooling, dependency/runtime changes affecting gates, or requested CI review; establish gate authority and measure relevant waste before optimizing |
+| [CI design and efficiency](ci.md) | Workflows, build/test tooling, dependency/runtime changes affecting gates, requested CI review, or a full audit with an existing selector. Probe the planner even if unchanged |
 | [Next Steps](next_steps.md) | An identified Next Steps document whose status or remaining plan needs reconciliation within the request |
 
 Do not route exclusively by filename: follow affected behavior and shared dependencies. Use concrete reasons for skips, such as no persistent store or no identified Next Steps document. Distinguish not applicable from applicable but blocked/unverified.
@@ -52,9 +53,9 @@ Choose ordering from dependencies: resolve correctness and shared-contract issue
 
 ## Execute a bounded pass
 
-Before editing, identify the concrete issues and observable completion checks for the selected scope. In audit-only mode, investigate those issues and propose fixes without implementing them. Use non-mutating checks; if a check generates outputs, use a disposable location or clearly preserve the target's original state.
+Before editing, identify the concrete issues and observable completion checks for the selected scope. In audit-only mode, inspect and report findings and proposed fixes in chat. Leave all target contents, tracking and index entries untouched, including plans, fixtures, ignored evidence and generated reports. Run checks that could write in a disposable copy reflecting the relevant working inputs. If that is infeasible, report the unverified behavior. Do not edit and then restore the target.
 
-In cleanup mode, make evidence-backed repairs directly. Preserve product intent, user data, unrelated edits, staged work, retained evidence, and installed/frozen builds. A dirty tree is expected; do not reset, automatically stash, reformat unrelated files, or stage all changes as preparation.
+In cleanup mode, make evidence-backed repairs directly. Preserve product intent, user data, unrelated edits, staged work, retained evidence, and installed/frozen builds. Keep unrelated work in place, including future tasks. Change staging or tracking only where authorized. Do not reset, automatically stash, reformat unrelated files or stage all changes as preparation.
 
 Shared prompt language about implementation remains bounded by this run's selected scope and audit-only setting. Do not turn a targeted CI change into a new integrations project or a structure review into an architecture rewrite. Record consequential out-of-scope discoveries as bounded follow-ups.
 
@@ -81,7 +82,7 @@ Keep the handoff proportional to the work, with:
 - **Scope and status:** target, mode, comparison/range if any, and `complete`, `blocked`, or `unverified`. Complete applies only to the defined cleanup or audit pass, not overall product readiness. An audit can complete with findings when the requested review coverage is complete; unmet required inspection stays blocked/unverified.
 - **Routing:** selected prompts and reasons; concise reasons for skipped prompts. Group skips when the same reason applies.
 - **Result:** concrete changes, or prioritized audit findings with file/evidence references and practical impact. State explicitly when no changes were warranted.
-- **Verification:** lead with the behaviors actually checked, why they matter, actual outcomes, and important evidence limits; then commands/counts as useful detail. Include failures, skipped required checks, and uncertainty about pre-existing failures. When tests were audited, state the inspected scope and remaining gaps.
+- **Verification:** lead with the behaviors actually checked, why they matter, actual outcomes, and important evidence limits; then commands/counts as useful detail. Include failures, skipped required checks, and uncertainty about pre-existing failures. For a test audit, report [discovery, mapping, assertion review, selection and execution](testing.md#reconcile-audit-coverage) separately, with gaps and sampling limits.
 - **Remaining work:** consequential unresolved items, why each remains, and its next action. Keep source changes, local checks, hosted CI, installation/deployment, and owner acceptance separate.
 
-Report in chat unless the user or target instructions require a durable report. Avoid introducing a new tracker or report directory for every run.
+Report in chat. Write a durable report only when authorized and in scope. Avoid introducing a new tracker or report directory for every run.

@@ -1,0 +1,9 @@
+{
+  "groups": [
+    {"reviewed": true, "ids": ["test_shop.Mobile.test_price", "test_shop.Web.test_price"]},
+    {"reviewed": false, "ids": ["test_shop.Rates.test_tax[1]", "test_shop.Rates.test_tax[2]"]},
+    {"reviewed": true, "ids": ["test_shop.Misc.test_digest", "test_shop.Misc.test_health", "test_shop.Misc.test_device"]},
+    {"reviewed": true, "ids": ["test_shop.Misc.test_fax"]}
+  ],
+  "open_notes": ["test_shop.test_price"]
+}

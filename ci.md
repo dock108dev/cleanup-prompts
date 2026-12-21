@@ -1,14 +1,14 @@
 # CI that gives trustworthy answers with less repeated work
 
-Improve this repository's GitHub Actions CI so a change gets useful, trustworthy feedback sooner, with measured use of compute. Implement supported workflow, script, reporting, and documentation repairs. Establish the behavior and current contract, measure where work goes, then remove unnecessary work before tuning what remains.
+Improve this repository's GitHub Actions CI so a change gets useful, trustworthy feedback sooner, with measured use of compute. Limit implementation to the requested repairs. Establish the behavior and current contract, measure where work goes, then remove unnecessary work before tuning what remains.
 
-Follow the [playbook](playbook.md) for scope, audit-only mode, preservation, authorization, and stopping. Use [testing.md](testing.md) for test quality, pruning, local selection, and verification methods. A targeted CI repair is not permission for a repository-wide test campaign. Relevant quality areas need supported checks or explicit omissions; they do not all need to run on every event or after every edit.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Use [testing.md](testing.md) for test quality, pruning, local selection, and verification methods. A targeted CI repair is not permission for a repository-wide test campaign. Relevant quality areas need supported checks or explicit omissions; they do not all need to run on every event or after every edit.
 
 ## 1. Establish the contract and who requires it
 
 Read applicable instructions, product requirements, README, active tracker, maintenance decisions, candidate identity, and Git status. Inspect relevant manifests, lockfiles, supported platforms, workflows, reusable workflows, custom actions, called scripts, test discovery, build/package commands, dependency-update and release configuration. Trace actual commands rather than assuming a standard language checklist.
 
-When GitHub access is available, inspect current required checks, rulesets, merge-queue settings, and relevant run evidence. Otherwise continue repository-side work and mark settings/history unverified. Keep a concise map in existing CI documentation, or `docs/CI.md` when needed:
+When GitHub access is available, inspect current required checks, rulesets, merge-queue settings, and relevant run evidence. Otherwise continue repository-side work and mark settings/history unverified. Keep a concise map in the handoff or authorized documentation.
 
 | Behavior / risk | Exact workflow, job, command | Event / platform / checkpoint | Required, advisory, scheduled, or N/A | Authority / evidence |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ When GitHub access is available, inspect current required checks, rulesets, merg
 
 Distinguish an observed repository merge requirement, an explicit local checkpoint, a product/release requirement, an inherited workflow convention, and an engineering recommendation. A job existing in YAML does not establish that the owner made it a release gate. An active required check still governs current merges even if it looks redundant: preserve it until an authorized change to that contract is made. Explain the impact of any requirement that blocks completion or review.
 
-This prompt authorizes scoped repository-side CI/tooling/reporting fixes. Existing authorization carries forward; it does not by itself authorize commits, pushes, publishing, releases, account installation, new external uploads, paid services, repository settings, secrets, variables, environments, signing, production operations, or provider spending. Use disposable synthetic state for data-writing checks. Preserve unrelated dirty work, owner data, credentials, retained evidence, editable masters, and frozen candidates. Prepare concrete configurations around external blockers and continue independent engineering.
+The request determines which repository changes are authorized. Existing authorization carries forward; it does not by itself authorize commits, pushes, publishing, releases, account installation, new external uploads, paid services, repository settings, secrets, variables, environments, signing, production operations, or provider spending. Use disposable synthetic state for data-writing checks. Preserve unrelated dirty work, owner data, credentials, retained evidence, editable masters, and frozen candidates. Prepare concrete configurations around external blockers and continue independent engineering.
 
 ## 2. Measure a baseline and choose useful changes
 
@@ -109,7 +109,7 @@ For new heuristic/model checks or noisy performance budgets, record false positi
 
 ## 7. Report what ran, what it protects, and what it cost
 
-Implement reports in the actual Actions path, not only in the final chat. Prefer `GITHUB_STEP_SUMMARY`, annotations, existing reporters, downloadable JUnit/coverage/scan/build artifacts, and small supported scripts over a new reporting framework or service.
+For an audit, describe reporting gaps and their effect without edits. Keep a focused repair such as selector correction independent of unrelated reporting changes. When the user requests reporting changes, implement the requested behavior in the actual workflow or invoked reporter and verify its emitted summary on representative outcomes, including a failure or skip. A chat summary alone cannot satisfy that request. Prefer `GITHUB_STEP_SUMMARY`, annotations, existing reporters, downloadable JUnit/coverage/scan/build artifacts, and small supported scripts over a new reporting framework or service.
 
 Lead with **What was tested and why it matters**:
 
@@ -135,6 +135,16 @@ Use native/offline tooling first. Investigate an external service only for an id
 
 Match checks to the change. Run Actions-aware validation such as actionlint for workflow changes; YAML parsing alone is insufficient. Exercise selected local checks and applicable final local requirements under [testing.md](testing.md), reusing matching evidence across agents/prompts. An observed hosted gate is not a demand to reproduce the whole matrix after each local edit. Verify clean install/export when packaging, dependencies or generated inputs changed.
 
+### Probe existing selectors
+
+During a full audit, exercise an existing selector even if unchanged. Also probe the relevant rules when reviewing or repairing selection. Use bounded dry runs or disposable inputs without editing the target during audits.
+
+1. Choose a shared fixture or helper and a file governed by overlapping rules. Derive expected consumers independently from imports, loaders, ownership and applicable contracts. Include indirect consumers and the union of applicable routes. Identify any justified precedence or exclusions. If a case is unavailable, explain the limit.
+2. For each input compare local and PR plans at the same candidate and change set. Trace the real entry points, expand targets to tests where possible and explain differences from event policy, base, filters or environment. Distinguish local simulation from hosted evidence.
+3. Show expected, selected, missing and extra consumers per plan. Treat omitted required consumers as a selection failure even if unrelated tests or the first matching route pass. A nonempty plan cannot establish completeness. Keep unresolved expansion visible and use a safe bounded fallback. These probes do not require a full suite for ordinary cleanup.
+
+### Verify changed paths
+
 For a changed planner/aggregate/reporting path, exercise bounded synthetic cases: successful selected work; meaningful failure; planner failure/malformed output; missing history/unknown input; supported no-impact; unexpected empty collection; expected job skipped/cancelled; missing shard/report; and a changed workflow/shared fixture. Confirm selection and final status preserve the intended result. Include a relevant regression replay when available. Actionlint and a green happy path cannot prove these branches.
 
 Verify policy changes against established policy and retain candidate identity. If hosted execution is authorized and available, inspect required results on the exact final commit; otherwise state the limit. Local runner emulation does not prove GitHub's event/permission behavior. Do not push or activate a service just to obtain evidence without authorization.
@@ -143,13 +153,13 @@ When a check fails, distinguish a new regression, pre-existing failure and unkno
 
 For prompt/documentation-only changes, validate links, consistency and text hygiene plus repository-mandated checks; no application or hosted matrix is implied. Describe a realistic request and expected do/skip/report behavior; exercise a disposable fixture when practical. Text validation alone cannot establish agent compliance.
 
-Review the final diff, preserve prior work, and update existing CI docs with commands, responsibilities, authority, selection/fallback, reports, baseline and activation status. Stop after supported in-scope repairs, integration and required verification are complete or a precise external blocker remains. No endless optimization or speculative integration backlog.
+Review the final diff, preserve prior work, and update only documentation required by the requested change. Stop after supported in-scope repairs, integration and required verification are complete or a precise external blocker remains. No endless optimization or speculative integration backlog.
 
 ## Handoff
 
 Lead with the concrete result and material gaps. Use **LOCALLY VERIFIED — HOSTED UNVERIFIED**, **HOSTED PASS CONFIRMED**, **BLOCKED**, or **UNVERIFIED**, scoped to the work performed. Local verification requires the applicable local contract; hosted confirmation requires observed required checks on the exact final commit. A selected test pass alone is not full CI readiness, product acceptance or release approval.
 
-Explain what changed and why; show the decisive workflow/script branch where meaningful. Link the check/authority map and implemented behavior summaries. Report actual validation, pruning/selection scope, any remaining defect or platform gap, and comparable feedback/compute evidence or its absence. State commit/push/hosted/activation status explicitly. Identify the source and milestone effect of any remaining required work; give one bounded next action per material blocker.
+Explain what changed and why; show the decisive workflow/script branch where meaningful. Reference the applicable evidence and any requested reporting implementation. Report actual validation, pruning/selection scope, any remaining defect or platform gap, and comparable feedback/compute evidence or its absence. State commit/push/hosted/activation status explicitly. Identify the source and milestone effect of any remaining required work; give one bounded next action per material blocker.
 
 ## Design references
 

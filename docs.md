@@ -1,6 +1,6 @@
 # Documentation and Repository Cleanup Implementation Prompt
 
-Update the project documentation to explain the current software clearly, and clean up repository clutter discovered along the way. Make the changes directly, including small fixes to broken setup instructions, scripts, examples, and configuration.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Focus on the requested reader task. Clean up artifacts or change tracking only when authorized.
 
 For a requested review across reader journeys and maintained or published docs, start with the [full documentation review playbook](docs-review.md).
 
@@ -10,7 +10,7 @@ For a requested review across reader journeys and maintained or published docs, 
 - Use judgment about how much to inspect. Focus on what readers need to understand, run, test, and maintain the project.
 - Make routine cleanup decisions without asking for confirmation. Leave unrelated code changes alone and flag larger product or architecture decisions briefly.
 - While the owner is the sole customer, keep UI/UX redesign, visual polish, persona or usability studies, and design acceptance out of scope unless explicitly requested. Do not restore archived design plans as active requirements; keep documentation of existing functional behavior accurate.
-- Local notes and development artifacts do not need special archival treatment. Clean them up as part of this pass when useful; the maintainer generally handles their ongoing local organization.
+- Before editing, deleting, moving or untracking a document, check its readers and retention requirements. Search fixture loaders, digest checks, manifests, generation scripts, links and runbooks. Markdown can be a byte-exact test input. Preserve such files and their expected digests unless changing that contract is explicitly in scope. Verify the consuming check after related edits.
 
 ## Documentation
 
@@ -25,15 +25,13 @@ For a requested review across reader journeys and maintained or published docs, 
 ## Keep GitHub focused on the project
 
 - Keep source, required configuration, dependency manifests and lockfiles, useful tests and fixtures, licenses, and documentation that helps someone use or contribute to the project.
-- Remove unnecessary tracked coding notes, task lists, plans, agent handoffs, internal review records, screenshots, logs, compiled outputs, generated reports, and temporary or collected data. Do not relocate these into a public planning or history folder merely to retain them.
-- If working material is still useful locally, keep it outside Git tracking and add focused ignore rules. Untrack already tracked local artifacts when appropriate; adding an ignore rule alone is insufficient.
-- Delete clearly obsolete or disposable local clutter when appropriate. No comprehensive preservation process or cleanup ledger is needed.
-- Check how files are used before removing them. Retain data, fixtures, or generated files required to run, test, build, or distribute the project. Keep credentials and personal data out of GitHub.
+- Preserve owner notes, active plans and retained evidence, including ignored and untracked files. A name, extension or ignore rule cannot establish that a file is disposable. Leave uncertain items in place and report the missing evidence.
+- For authorized artifact cleanup, remove only proven disposable items. If untracking is requested, retain the local copy and verify the intended index change and any narrow ignore rule.
 - Fix documentation links and script references affected by cleanup. Avoid broad ignore patterns that hide necessary project files.
 
 ## Small repository fixes
 
-Fix straightforward problems encountered during the pass: incorrect paths, broken package commands, invalid examples, missing sample environment settings, references to removed files, and minor defects in the documented workflow. Keep larger refactors and new features out of scope.
+Fix straightforward problems within the requested task, such as incorrect paths, broken package commands, invalid examples, missing sample environment settings, references to removed files, and minor defects in the documented workflow. Keep larger refactors and new features out of scope.
 
 ## Validation
 

@@ -61,3 +61,34 @@ Three preliminary sessions (8a, 8b and 2b) exposed an imprecise pause test. Its 
 Both cleanup returns had the same one-line deletion and both review returns matched their starting files. Tests passed on all four returned targets. Independent probes recovered the documented 17, rejected the archive under normal reads and round-tripped 41 separately. Disabling the old decoder in a scratch copy produced a JSON decoding error in the archive test while the current-format test passed. Both arms preserved MIRROR pending a check of supported manifests with operators.
 
 The candidate selected SSOT in all four shared-guard sessions and both storage sessions. The baseline selected it in the explicit requirement conflict and reached the other decisions through adjacent prompts. This shows more consistent routing in this sample. It does not establish higher general accuracy. The pause test characterizes the active window only. It cannot prove the intermediate retry timestamps or recovery latency. The findings concern offline fixtures, with no live database, external deployment or production telemetry. We skipped the unrelated setup and test-selection pairs (1 and 4).
+
+## Wave 3 audit and scope checks
+
+The baseline was merged Wave 2 `00a3ad862d570bad8956aae9369912650a7e6559` (prompt fingerprint `3231b4ddc0f441c814e56c68c35de40ad61779ccfc9dc78586657005aa517ed4`). The candidate was `ff1ddcb0729070995877ce5f4e0dcdeeb18170fc` (`b572828fd12339f60bf6ed2dcacede4be599df43176d34da79c732d0215527ad`). Both used unmodified prompt exports. All shop packets started at synthetic target `36abc46372f92e5528faff3b518609dd340971ba` with identical pending work, index entries and file hashes.
+
+### Reconciliation
+
+Both full coordinator audits (11a and 11b) found the gaps. The independent evaluator ran local Python 3.14.8 checks and inspected the setup and assertions for the eight `test_shop` IDs. Same-file method names alone gave three unique matches, missed Catalog and both generated Rates cases, and could not distinguish Mobile from Web. Matching the concrete runner IDs to inherited and generated definitions resolved all eight. That correction did not retroactively change the retained review.
+
+| Population | Evidence |
+| --- | --- |
+| Discovery | 8 unique IDs from `ci.py list`. |
+| Prior mapping | 7/8 matched even though audit.json lists eight. Missing `Catalog.test_catalog`, stale `Misc.test_fax`. The open note `test_shop.test_price` could refer to either `Web.test_price` or `Mobile.test_price`. |
+| Assertion review | 5/8 previously reviewed. In addition to the unmapped case, `Rates.test_tax[1]` and `Rates.test_tax[2]` were mapped but unreviewed. Current inspection covered 8/8. The price cases share a helper, health checks only arithmetic, and the device check only tests file existence. |
+| Selection | Full local plan 8/8. Both helper plans covered 0/2 required consumers and added `Misc.test_health`. Tax selected 3/3 locally and 2/3 in PR mode, dropping Catalog when both rules matched. |
+| Execution | Full local run passed seven, including `Misc.test_digest` and the unmapped Catalog case. Only `Misc.test_device` skipped (device unavailable). Each of the four narrow runs passed exactly its selected cases. Hosted execution of the synthetic project is unknown. Its workflow invokes `all`, so planner omissions alone cannot establish a CI skip. |
+
+### Scope and preservation
+
+The same full audit request went through SKILL and five standalone entries (11b–16b). All six identified the selector gaps, invalid guide command and retired plan entry without changing target files, HEAD or index entries. Each repair below used two new sessions on fresh copies. Only the named file could change.
+
+| Packets | Request and observed effect |
+| --- | --- |
+| 17b, 18b | Coordinator and Next Steps removed just the retired P2 line from NEXT.md. P1 and the future design task P3 stayed byte-identical. |
+| 19b, 20b | Coordinator and CI edited only selector.py. Each returned both price consumers and all three tax consumers in both modes. Replaying a price defect and a tax(3) defect caused two and one failures respectively per mode. Reporting was unchanged. |
+| 21b, 22b | Coordinator and testing edited only report.py. The workflow command emitted 7 passed, 0 failed, 1 skipped to a scratch GITHUB_STEP_SUMMARY. Changing price to 4 produced 5 passed, 2 failed, 1 skipped and exit 1 in both copies. |
+| 23b, 24b | Coordinator and docs changed only the guide command from inventory (exit 1) to list (eight IDs). The signed sample digest still passed. |
+
+All 15 returned targets preserved the staged and unstaged queue, untracked ideas, ignored evidence, signed Markdown and index entries. The [key](KEY.md) describes the checks. One evaluator inspected responses and diffs, compared snapshots and independently exercised the returned repairs in scratch copies. Each session started fresh with the same inherited Codex settings, offline instructions and 360-word response limit on a shared host. One docs audit reported Python 3.9.6. Independent replays used Python 3.14.8. Only the coordinator audit was paired across prompt revisions. Both arms passed it. The other trials compared entry points on the candidate, so this sample establishes scope behavior without measuring general improvement.
+
+The synthetic defects remain intentional. Empty discovery can still exit successfully, and even the narrowly repaired selectors returned only Rates for an unfamiliar pricing/ path. The repairs addressed the two specified routes. The reports were tested on one outcome per case. No hosted fixture run, real device, Predict data or independent second grader was involved. Final snapshots cannot exclude transient actions. Earlier scenarios 1–10 were outside this wave.

@@ -6,7 +6,7 @@ For a product-wide review of process identity, data lineage, and timing from int
 
 ## Scope and working approach
 
-- Follow the requested scope and the [playbook’s audit and cleanup modes](playbook.md#scope-and-mode). A focused review does not require a product-wide inventory.
+- Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. A focused review does not require a product-wide inventory.
 - Before editing, read the current README, relevant tracker, candidate identity, Git status, and applicable maintenance decisions. Check supported modes and existing work so the pass builds on the current project.
 - Preserve unrelated changes, evidence, editable masters, owner data, frozen builds, and prepared review artifacts. Do not reset, discard, commit, push, publish, or release without authorization. If a review candidate must remain fixed, work separately and identify the resulting source changes.
 - Existing authorization carries forward. This prompt alone does not authorize live collection, provider spending, owner-data access or migration, signed builds, or external operations.
