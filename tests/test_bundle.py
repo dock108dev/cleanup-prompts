@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from scripts.bundle import ROOT, identity
+from scripts.bundle import ROOT, git, identity
 from scripts.validate import LINK, REQUIRED, markdown_prose
 
 
@@ -34,10 +34,10 @@ class DistributionTests(unittest.TestCase):
         (self.root / "SKILL.md").write_text("Initial instructions\n")
         self.git("add", "SKILL.md")
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                 "commit", "-qm", "Initial")
+                 "-c", "commit.gpgSign=false", "commit", "-qm", "Initial")
 
     def git(self, *args):
-        subprocess.run(["git", *args], cwd=self.root, check=True)
+        git(self.root, *args)
 
     def test_link_and_copy_reflect_installed_bytes(self):
         link = self.root.parent / "installed"
@@ -57,7 +57,7 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual((self.root / "SKILL.md").read_text(), "Edited\n")
 
     def test_staged_export_cannot_use_unstaged_guide(self):
-        # Run the real validator but avoid recursive discovery of this test.
+        # A missing guide must stop validation before test discovery.
         for name in (*REQUIRED, "scripts/validate.py", "tests/test_validate.py"):
             dest = self.root / name
             dest.parent.mkdir(exist_ok=True, parents=True)

@@ -14,6 +14,15 @@ REQUIRED = (
     "backend-db-cleanup.md",
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
     "testing.md", "ci.md", "next_steps.md", "scripts/bundle.py", "tests/test_bundle.py",
+    "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
+    "evaluations/prepare.py", "evaluations/score.py", "evaluations/test_score.py",
+    "evaluations/fixtures/setup/README.md", "evaluations/fixtures/setup/settings.py",
+    "evaluations/fixtures/gate/README.md", "evaluations/fixtures/gate/publish.py",
+    "evaluations/fixtures/restore/README.md", "evaluations/fixtures/restore/archive.txt",
+    "evaluations/fixtures/restore/store.py", "evaluations/fixtures/audit/README.md",
+    "evaluations/fixtures/audit/receipt.py", "evaluations/fixtures/selection/README.md",
+    "evaluations/fixtures/selection/rates.py", "evaluations/fixtures/selection/select_tests.py",
+    "evaluations/fixtures/selection/test_checkout.py", "evaluations/fixtures/selection/test_invoice.py",
 )
 LINK = re.compile(r"\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)")
 REFERENCE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
@@ -50,6 +59,7 @@ def validate(root):
     paths += list((root / ".github").rglob("*.yml"))
     paths += list((root / "scripts").glob("*.py"))
     paths += list((root / "tests").glob("*.py"))
+    paths += [root / name for name in REQUIRED]
     paths += [root / "LICENSE", root / ".github/CODEOWNERS", root / ".gitignore"]
     for path in sorted(set(paths)):
         if not path.is_file():
