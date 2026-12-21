@@ -6,7 +6,7 @@ Use this playbook for a requested full documentation review. Record the target r
 
 Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
-Record the [installed prompt revision and fingerprint](README.md#verify-the-installed-or-proposed-bundle) alongside the target revision and relevant local differences in each pilot or evidence record.
+Include both identities from the [starting state](playbook.md#establish-the-starting-state) in each pilot or evidence record.
 
 ## 1. Follow one documented task from entry to outcome
 

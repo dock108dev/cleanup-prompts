@@ -4,13 +4,9 @@ Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even
 
 For a requested review across reader journeys and maintained or published docs, start with the [full documentation review playbook](docs-review.md).
 
-## Working approach
+## Check document consumers
 
-- Read the README, applicable repository instructions, relevant source and configuration, and Git status. Build on useful existing docs.
-- Use judgment about how much to inspect. Focus on what readers need to understand, run, test, and maintain the project.
-- Make routine cleanup decisions without asking for confirmation. Leave unrelated code changes alone and flag larger product or architecture decisions briefly.
-- While the owner is the sole customer, keep UI/UX redesign, visual polish, persona or usability studies, and design acceptance out of scope unless explicitly requested. Do not restore archived design plans as active requirements; keep documentation of existing functional behavior accurate.
-- Before editing, deleting, moving or untracking a document, check its readers and retention requirements. Search fixture loaders, digest checks, manifests, generation scripts, links and runbooks. Markdown can be a byte-exact test input. Preserve such files and their expected digests unless changing that contract is explicitly in scope. Verify the consuming check after related edits.
+Before editing, deleting, moving or untracking a document, check its readers and retention requirements. Search fixture loaders, digest checks, manifests, generation scripts, links and runbooks. Markdown can be a byte-exact test input. Preserve such files and their expected digests unless changing that contract is explicitly in scope. Verify the consuming check after related edits.
 
 ## Documentation
 
@@ -33,13 +29,6 @@ For a requested review across reader journeys and maintained or published docs, 
 
 Fix straightforward problems within the requested task, such as incorrect paths, broken package commands, invalid examples, missing sample environment settings, references to removed files, and minor defects in the documented workflow. Keep larger refactors and new features out of scope.
 
-## Validation
+## Verification
 
-- For documentation and artifact cleanup, check edited text, links, paths, ignore rules, and affected file references. Run a diff whitespace check when Git is available.
-- If code or executable configuration changes, run the relevant existing checks or tests. Run a build only when the change warrants it.
-- Keep checks proportional. A docs pass does not require a full CI campaign, live service validation, packaging, or new evidence bundles.
-- Report actual results honestly and mention significant unresolved problems. Do not commit or push unless requested.
-
-## Final response
-
-Briefly summarize the documentation changes, repository cleanup, small fixes, checks run, and any important remaining issue. Keep the summary practical and short.
+Follow the [shared verification and stopping rules](playbook.md#verification-and-stopping). Check affected file references, consumers and ignore rules. In the [handoff](playbook.md#final-report), distinguish commands you ran from instructions you only read.

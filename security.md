@@ -1,27 +1,8 @@
-Security Hardening Implementation Prompt
+# Security hardening
 
-You are the engineer assigned to improve this repository's security posture.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
-Work from the current source code. First understand the application and its trust boundaries, then implement safe hardening changes, write or update security-relevant docs, add or update tests, and run validation to make sure the project still works.
-
-## Scope and working approach
-
-- Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
-- Before editing, read the current README, relevant tracker, candidate identity, Git status, and applicable maintenance decisions. Check supported modes and existing work so the pass builds on the current project.
-- Preserve unrelated changes, evidence, editable masters, owner data, frozen builds, and prepared review artifacts. Do not reset, discard, commit, push, publish, or release without authorization. If a review candidate must remain fixed, work separately and identify the resulting source changes.
-- Existing authorization carries forward. This prompt alone does not authorize live collection, provider spending, owner-data access or migration, signed builds, or external operations.
-- Do not ask permission for routine fixes or create an exhaustive change ledger. Summarize routine work briefly; explain complicated changes, their reason, effect, and remaining uncertainty. When a change requires an unresolved product or architecture decision, report a concrete follow-up and continue independent work.
-
-## Objective
-
-Identify and fix meaningful security issues in this repo while preserving intended product behavior.
-
-The goal is to leave behind:
-- implemented low-risk security improvements
-- tests or checks for the behavior you changed
-- accurate security-relevant docs
-- a prioritized list of remaining items that require broader decisions
-- a passing validation surface
+Identify realistic risks at the affected trust boundaries. Preserve safe behavior and prioritize confirmed problems.
 
 ## Understand the Repository First
 
@@ -54,7 +35,7 @@ Map the trust boundaries that exist in this codebase:
 
 ## Security Review Areas
 
-Inspect the repo for actual, code-backed issues in these categories.
+Inspect the in-scope surfaces for evidence of these issues.
 
 ### Authentication and session security
 - missing auth on protected endpoints
@@ -241,33 +222,6 @@ Keep categories separate:
 - intentional acceptable patterns
 - items needing manual verification outside this repo
 
-## Validation Requirements
+## Verify and report
 
-Keep validation lightweight and proportional to the change:
-- Inspect the simplest relevant CI or project commands. For code changes, run the affected component's basic compile/build or type/syntax check and relevant unit tests. Use existing commands and environments; install dependencies only if needed.
-- For documentation-only changes, check the edited text, links, referenced paths and commands against the repository. No application build or test suite is required unless executable behavior changed.
-- Do not automatically run the full CI matrix, integration or end-to-end suites, browser walkthroughs, live smoke tests, security campaigns, packaging or signing. Add a focused check only when a changed behavior or observed failure makes it necessary.
-- Inspect command side effects before execution. Use disposable synthetic state when tests write data; do not touch owner state or trigger external operations through a validation command without existing authorization.
-- Use available baseline results; if a check fails, distinguish an existing failure from a regression. Fix regressions from this pass. Once the basic checks pass, stop unless new evidence justifies more testing.
-- Report the checks actually run and their results, with material untested limits. Do not claim unrun checks passed or equate technical checks with owner acceptance, artifact qualification, or release approval.
-
-## Final Response
-
-Include:
-- Security understanding summary: key surfaces and trust boundaries.
-- Implemented hardening changes.
-- Tests/checks run and results.
-- Findings fixed, with severity.
-- Findings accepted or deferred, with rationale.
-- Security-relevant docs updated.
-- Prioritized remaining roadmap.
-
-## Engineering Guidance
-
-- Be skeptical and practical.
-- Prefer evidence over assumptions.
-- Focus on realistic exploitability and abuse paths.
-- Respect the current architecture and maturity of the repo.
-- Keep changes tied to real risks.
-- Preserve intended product behavior unless it is clearly unsafe.
-- Make it easy for the next engineer to understand what changed and why.
+Apply the [shared verification rules](playbook.md#verification-and-stopping). Check the intended allowed and rejected cases with safe local inputs. Summarize trust boundaries, remedies and security documentation. Explain accepted or deferred risks and prioritize remaining findings by severity and confidence.
