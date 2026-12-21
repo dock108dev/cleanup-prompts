@@ -4,6 +4,8 @@ You are the engineer assigned to identify and enforce the repository's current S
 
 Work from the current source code. Identify authoritative code paths, remove conflicting or unused paths, update tests and docs, and validate that the project still works.
 
+For a product-wide review of process identity, data lineage, and timing from intake to the screen, start with the [full SSOT review playbook](ssot-review.md).
+
 ## Scope and working approach
 
 - Follow the user's requested scope. These are implementation prompts: make routine, supported code and documentation fixes directly. Use audit-only mode only when the user asks for a review without changes.

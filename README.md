@@ -36,6 +36,12 @@ Start a new chat in the target project and say **“Run the cleanup harness for 
 
 To update a linked installation, review upstream changes and run `git pull --ff-only` in its clone. Copied installations need to be refreshed manually. The installed clone determines which version runs; check out a reviewed commit to keep a fixed version. No background updates or external service accounts are required.
 
+### Verify the installed or proposed bundle
+
+From the installed directory run `python3 scripts/bundle.py --identity`. This follows a linked clone and reports its Git revision, local Markdown changes and a SHA-256 fingerprint of the sorted top-level Markdown filenames and contents. A copy without Git metadata reports `unversioned` with the same fingerprint for the same bytes. Record the source commit when copying. Keep a sanitized snapshot for unpublished inputs since a digest alone cannot reconstruct them.
+
+Before distribution, run `python3 scripts/bundle.py --commit HEAD` in the clone and match the printed fingerprint to the installation. For a staged proposal use `python3 scripts/bundle.py --staged`. Both run the [exported checks](CONTRIBUTING.md) in a temporary directory. An unstaged guide beside the installation cannot fill a hole in the proposed export.
+
 ## Choose the scope
 
 | Say | Result |
@@ -51,6 +57,8 @@ To update a linked installation, review upstream changes and run `git pull --ff-
 | “Run broader cleanup across this repo” | Consider all applicable maintenance areas across the repository |
 | “Run a full audit, no edits” | Review the repository and report findings without changing source or configuration |
 | “Run a full audit and fix the findings” | Review broadly and implement supported in-scope repairs |
+| “Run a full SSOT review, starting with FLOW” | Prove one real journey, then cover every user-facing flow and data set through process identity, lineage, and timing |
+| “Run a full documentation review, starting with TASK” | Follow one documented task, then reconcile reader journeys with the maintained and published documentation |
 
 A clean working tree triggers bounded triage by default, not an unsolicited whole-project rewrite. Audit breadth and permission to edit are separate. Every pass reports selected/skipped prompts, actual verification, and unresolved gaps. See the [playbook's completion rules](playbook.md).
 
@@ -58,10 +66,12 @@ A clean working tree triggers bounded triage by default, not an unsolicited whol
 
 - [Repository cleanup](cleanup.md): structure, readability, file-size review, ignores, and tracked artifacts.
 - [Documentation](docs.md): current documentation, comments, links, and documented workflows.
+- [Full documentation review](docs-review.md): verify reader journeys, authoritative claims, and published surfaces, starting with the [Predict configuration pilot](docs-review-predict-pilot.md).
 - [Backend and database](backend-db-cleanup.md): integrity, transactions, jobs, migrations, contracts, and recovery.
 - [Error handling](abend.md): failure diagnosis, retries, cancellation, and operational clarity.
 - [Security](security.md): trust boundaries, dependencies, secrets, and supported repairs.
 - [Sources of truth](ssot.md): shared ownership and duplicated policy.
+- [Full SSOT review](ssot-review.md): trace operations and data through the normal product, starting with the [Predict pilot](ssot-review-predict-pilot.md).
 - [Test value, pruning, and efficient verification](testing.md): independent behavior contracts, evidence-based pruning, suitable verification methods, and stack-supported local selection.
 - [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.
 - [Next Steps reconciliation](next_steps.md): reconcile an identified planning document with completed and remaining work.

@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md", "SKILL.md", "LICENSE", "CONTRIBUTING.md",
     ".github/SECURITY.md", "harness.md", "playbook.md",
-    "cleanup.md", "docs.md", "backend-db-cleanup.md",
-    "abend.md", "security.md", "ssot.md", "testing.md", "ci.md", "next_steps.md",
+    "cleanup.md", "docs.md", "docs-review.md", "docs-review-predict-pilot.md",
+    "backend-db-cleanup.md",
+    "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
+    "testing.md", "ci.md", "next_steps.md", "scripts/bundle.py", "tests/test_bundle.py",
 )
 LINK = re.compile(r"\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)")
 REFERENCE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.MULTILINE)

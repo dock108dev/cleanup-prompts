@@ -2,6 +2,8 @@
 
 Update the project documentation to explain the current software clearly, and clean up repository clutter discovered along the way. Make the changes directly, including small fixes to broken setup instructions, scripts, examples, and configuration.
 
+For a requested review across reader journeys and maintained or published docs, start with the [full documentation review playbook](docs-review.md).
+
 ## Working approach
 
 - Read the README, applicable repository instructions, relevant source and configuration, and Git status. Build on useful existing docs.
