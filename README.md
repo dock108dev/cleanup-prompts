@@ -70,7 +70,7 @@ A clean working tree triggers bounded triage by default, not an unsolicited whol
 - [Backend and database](backend-db-cleanup.md): integrity, transactions, jobs, migrations, contracts, and recovery.
 - [Error handling](abend.md): failure diagnosis, retries, cancellation, and operational clarity.
 - [Security](security.md): trust boundaries, dependencies, secrets, and supported repairs.
-- [Sources of truth](ssot.md): shared ownership and duplicated policy.
+- [Sources of truth](ssot.md) covers who authorizes a rule, which workflows it affects and when dormant paths can be retired.
 - [Full SSOT review](ssot-review.md): trace operations and data through the normal product, starting with the [Predict pilot](ssot-review-predict-pilot.md).
 - [Test value, pruning, and efficient verification](testing.md): independent behavior contracts, evidence-based pruning, suitable verification methods, and stack-supported local selection.
 - [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.

@@ -1,14 +1,12 @@
-SSOT Enforcement Implementation Prompt
+# Single source of truth (SSOT)
 
-You are the engineer assigned to identify and enforce the repository's current Single Source of Truth (SSOT) behavior.
-
-Work from the current source code. Identify authoritative code paths, remove conflicting or unused paths, update tests and docs, and validate that the project still works.
+Identify where each in-scope decision is made, what authorizes it and which workflows depend on it. A single implementation can enforce the wrong rule consistently.
 
 For a product-wide review of process identity, data lineage, and timing from intake to the screen, start with the [full SSOT review playbook](ssot-review.md).
 
 ## Scope and working approach
 
-- Follow the user's requested scope. These are implementation prompts: make routine, supported code and documentation fixes directly. Use audit-only mode only when the user asks for a review without changes.
+- Follow the requested scope and the [playbook’s audit and cleanup modes](playbook.md#scope-and-mode). A focused review does not require a product-wide inventory.
 - Before editing, read the current README, relevant tracker, candidate identity, Git status, and applicable maintenance decisions. Check supported modes and existing work so the pass builds on the current project.
 - Preserve unrelated changes, evidence, editable masters, owner data, frozen builds, and prepared review artifacts. Do not reset, discard, commit, push, publish, or release without authorization. If a review candidate must remain fixed, work separately and identify the resulting source changes.
 - Existing authorization carries forward. This prompt alone does not authorize live collection, provider spending, owner-data access or migration, signed builds, or external operations.
@@ -16,113 +14,35 @@ For a product-wide review of process identity, data lineage, and timing from int
 
 ## Objective
 
-Make the codebase reflect how the system works today.
+Give each supported rule one implementation that serves its intended callers. Preserve supported behavior, including recovery and compatibility. In an audit, report findings and recommendations without edits. In cleanup, resolve demonstrated conflicts, remove proven obsolete paths in scope and verify the affected outcomes.
 
-The finished repo should have:
-- one authoritative implementation per domain
-- duplicate policy paths routed through the authoritative implementation
-- unused flags, modes, adapters, and fallbacks removed
-- tests that protect the authoritative paths
-- docs that describe supported behavior
-- passing validation
+## Establish authority
 
-## Operating Principles
+Use current behavior as a compatibility baseline. For each consequential decision, keep three kinds of evidence separate in your notes and handoff.
 
-1. SSOT wins
-   - If two paths implement the same domain differently, keep the current authoritative path and remove or route through it.
+| Question | Evidence to record |
+| --- | --- |
+| What happens today? | The deciding module and condition, affected callers and workflows, observed outcome and any tests that encode it. Trace a shared rule even when there is only one implementation. |
+| What should happen? | Cite the applicable product requirement, owner decision, supported contract or safety constraint. Identify the versions, modes and workflows it covers. Code and a passing test alone cannot establish that a disputed policy is required. |
+| What do you recommend? | Explain the consequence for the user. Preserve a required safeguard within its scope. Identify a defect when behavior violates a requirement and target the responsible decision. Distinguish engineering advice from a product commitment. |
 
-2. Current production behavior sets the contract
-   - Preserve callers, flags, configs, and modes that are actively required by current production behavior.
-   - Remove compatibility layers that serve unsupported behavior.
+When authority is missing or conflicting, mark the policy **unresolved**. State the exact decision needed, affected workflows, consequence and source or owner that can settle it. Leave the disputed behavior intact while continuing independent work. For a dependency between workflows, use the [focused performance check](backend-db-cleanup.md#improve-performance-with-evidence).
 
-3. Disabled and unreachable code leaves the tree
-   - Feature-flagged-off, permanently env-gated, unused fallback, and unreachable paths count as dead unless current production usage is provable.
+## Classify removal candidates
 
-4. Unknown usage gets investigated
-   - Search call sites, routes, schedulers, scripts, tests, config, and runtime entry points.
-   - Remove low-risk paths when production usage cannot be proven.
-   - For risky removals, isolate the ambiguity behind an explicit failure or documented follow-up.
+Inventory competing implementations, aliases, adapters, disabled switches, fallbacks and apparently unreachable branches in the requested scope. For each consequential candidate record its location, purpose, callers, evidence and disposition. Ask what data would become unreadable or which supported operation could no longer run if it disappeared.
 
-## Step 1: Identify Current SSOTs
+Check relevant entry points, scripts, retained formats and backups, migrations, restore instructions, opt-in modes, seasonal schedules, supported deployments and regression fixtures. A disabled default, an empty caller search or missing recent telemetry alone cannot establish retirement.
 
-Inspect the repository and list the authoritative sources for each relevant domain.
+- **Proven obsolete.** Cite positive evidence such as an explicit retirement covering affected versions or a completed migration that accounts for retained data and supported readers. Remove the path only when in scope and its remaining consumers are accounted for.
+- **Supported but dormant.** Keep the entry point, switch, reader, instructions and distinct regression coverage. An old format can remain a required input after the writer stops producing it.
+- **Unresolved usage.** Preserve the path and its current defaults. Name the concrete risk and smallest check that would resolve it, such as checking the last supported deployment manifest with its owner. Continue with independently justified removals.
 
-Use this format in your working notes and final response:
+## Implement and verify authorized changes
 
-Domain:
-SSOT module/file:
-Why this is authoritative:
-Known callers:
-
-Examples of domains:
-- routing
-- configuration
-- data ingestion
-- scheduling
-- persistence
-- authentication
-- authorization
-- feature policy
-- client API access
-- validation
-- rendering/state management
-
-## Step 2: Inventory Conflicting or Unused Constructs
-
-Search for:
-- duplicate execution paths
-- alternate managers, services, adapters, or wrappers
-- flags that are always false or unsupported by current behavior
-- environment variable aliases
-- compatibility shims
-- fallback logic that masks unsupported behavior
-- tests that validate unused behavior
-- docs that describe unsupported modes
-- scripts that call inactive entry points
-
-For each candidate, determine:
-- file
-- symbol, conditional path, mode, or config
-- purpose if clear
-- how it relates to the current authoritative path
-- whether current production usage is provable
-- action: delete, route through SSOT, keep with rationale, or defer with follow-up
-
-## Step 3: Implement SSOT-Only Paths
-
-Make the repo enforce the current authoritative behavior:
-- delete unused conditional paths, flags, configs, adapters, and tests
-- route duplicate callers through the SSOT implementation
-- remove unsupported environment variables from examples and docs
-- replace ambiguous silent fallback with explicit failure
-- simplify callers after removing compatibility layers
-- keep behavior stable for current supported paths
-
-When replacing ambiguous fallback behavior, use a clear project-appropriate error such as:
-
-```python
-raise RuntimeError("Unsupported path removed; use the current implementation.")
-```
-
-Use the language and error-handling conventions of the repo.
-
-## Step 4: Tests and Assertions
-
-Update the test suite so it reflects current supported behavior:
-- remove tests that validate deleted behavior
-- update tests to call the SSOT path directly or through supported entry points
-- add focused tests that prove authoritative modules are used
-- add a guard test or static assertion where practical to prevent unsupported symbols or config names from returning
-- update fixtures and examples to use supported modes
-
-## Step 5: Documentation Cleanup
-
-Update documentation after implementation:
-- remove references to deleted flags, modes, scripts, and behaviors
-- update setup and configuration docs
-- update architecture docs to identify authoritative modules
-- document unsupported behavior where that helps current users avoid mistakes
-- keep compatibility notes only when they help current engineering work
+- Route duplicate callers through a shared implementation only where the requirement and scope agree. Preserve intentional differences between workflows. Replace silent fallback with explicit failure only when the supported contract requires rejection.
+- Simplify callers and update affected configuration, examples and documentation after confirmed retirement. Retire tests only when their obligation is gone or equivalent protection remains. Keep supported recovery instructions discoverable.
+- Test the affected public behavior against an independent expectation. For a proposed change to a reader, restore a retained synthetic sample and compare its decoded values with a known result. Separately round-trip a new record. Check the default and opt-in modes where they differ. In a disposable copy, disabling the old reader should make the restore check fail even if new writes still round-trip.
 
 ## Validation Requirements
 
@@ -134,23 +54,6 @@ Keep validation lightweight and proportional to the change:
 - Use available baseline results; if a check fails, distinguish an existing failure from a regression. Fix regressions from this pass. Once the basic checks pass, stop unless new evidence justifies more testing.
 - Report the checks actually run and their results, with material untested limits. Do not claim unrun checks passed or equate technical checks with owner acceptance, artifact qualification, or release approval.
 
-## Final Response
+## Closeout
 
-Include:
-- SSOT summary by domain
-- paths removed
-- duplicate paths routed through SSOT
-- tests added, updated, or removed
-- documentation updates
-- validation commands and results
-- retained compatibility paths with rationale
-- follow-up items for risky removals that need a separate pass
-
-## Definition of Done
-
-- Current supported behavior is enforced by construction.
-- Conflicting logic has been removed or routed through the authoritative implementation.
-- Unsupported behavior no longer appears as a working path.
-- Tests protect the current behavior.
-- Docs match the current repo.
-- Validation passes or remaining failures are clearly explained.
+Report the consequential decisions with their evidence, requirements and recommendations. Identify paths consolidated, removed, retained or deferred and why. Summarize checks, changed tests and documentation, unverified outcomes and bounded follow-ups. A completed audit can leave an explicit policy question open. For implementation, verify the authorized repairs and confirm retained supported paths still work before claiming completion.

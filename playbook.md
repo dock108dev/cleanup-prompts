@@ -39,12 +39,14 @@ Consider every catalog entry for applicability, but read full instructions only 
 | [Backend and database](backend-db-cleanup.md) | APIs, persistence, transactions, migrations, jobs, data meaning, or backend performance |
 | [Error handling](abend.md) | Failure, retry, timeout, cancellation, logging, fallback, or recovery paths |
 | [Security](security.md) | Trust boundaries, permissions, input handling, secrets, dependency changes, browser/native boundaries, or security review |
-| [Sources of truth](ssot.md) | Duplicated rules/configuration, conflicting ownership, repeated policy, or parallel implementations |
+| [Sources of truth](ssot.md) | Duplicated rules or configuration, conflicting ownership, parallel implementations, or a single decision that can gate another workflow. Also select for proposed removal of compatibility, recovery or apparently dormant paths |
 | [Test value, pruning, and selection](testing.md) | Tests or tested behavior affected by the scope, requested pruning, wasteful local execution, test-quality/tooling review, or a full audit; inspect independent contracts, assertion value, and available selection tools |
 | [CI design and efficiency](ci.md) | Workflows, build/test tooling, dependency/runtime changes affecting gates, or requested CI review; establish gate authority and measure relevant waste before optimizing |
 | [Next Steps](next_steps.md) | An identified Next Steps document whose status or remaining plan needs reconciliation within the request |
 
 Do not route exclusively by filename: follow affected behavior and shared dependencies. Use concrete reasons for skips, such as no persistent store or no identified Next Steps document. Distinguish not applicable from applicable but blocked/unverified.
+
+When an in-scope workflow can delay or suppress another, trace that decision through one affected caller. Use the [backend performance check](backend-db-cleanup.md#improve-performance-with-evidence) for admission and retry effects. Keep the check local to the dependency. Unrelated edits need no cross-workflow investigation or full SSOT review.
 
 Choose ordering from dependencies: resolve correctness and shared-contract issues before dependent changes; reconcile docs with the final behavior. Combine duplicate findings and run shared checks once when they cover the same final state.
 
