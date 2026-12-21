@@ -9,7 +9,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md", "SKILL.md", "LICENSE", "CONTRIBUTING.md",
-    ".github/SECURITY.md", "harness.md", "playbook.md",
+    ".github/ISSUE_TEMPLATE/prompt-feedback.md", ".github/SECURITY.md",
+    "harness.md", "playbook.md",
     "cleanup.md", "docs.md", "docs-review.md", "docs-review-predict-pilot.md",
     "backend-db-cleanup.md",
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
@@ -54,12 +55,23 @@ def markdown_prose(text):
     return "\n".join(lines)
 
 
+def playbook_sections(path):
+    """Index the playbook's plain-word headings with actual guidance under them."""
+    prose = markdown_prose(path.read_text(encoding="utf-8"))
+    sections = re.split(r"^#{1,6} +(.+)$", prose, flags=re.M)
+    return {title.lower().replace(" ", "-")
+            for title, body in zip(sections[1::2], sections[2::2]) if body.strip()}
+
+
 def validate(root):
     root = Path(root).resolve()
     errors = []
     for name in REQUIRED:
         if not (root / name).is_file():
             errors.append(f"Missing required file: {name}")
+
+    playbook = root / "playbook.md"
+    rules = playbook_sections(playbook) if playbook.is_file() else set()
 
     # Only repository-owned text, not a user's virtualenv or checkout metadata.
     paths = list(root.glob("*.md")) + list((root / ".github").rglob("*.md"))
@@ -87,13 +99,15 @@ def validate(root):
         prose = markdown_prose(text)
         for raw in LINK.findall(prose) + REFERENCE.findall(prose):
             link = urlsplit(raw.strip("<>"))
-            if link.scheme or link.netloc or not link.path:
+            if link.scheme or link.netloc:
                 continue
-            target = (path.parent / unquote(link.path)).resolve()
+            target = (path.parent / unquote(link.path)).resolve() if link.path else path
             if not target.is_relative_to(root):
                 errors.append(f"{name}: link leaves the bundle: {raw}")
             elif not target.exists():
                 errors.append(f"{name}: broken local link: {raw}")
+            elif target == playbook and link.fragment and unquote(link.fragment) not in rules:
+                errors.append(f"{name}: missing or empty playbook section: {raw}")
 
     skill = root / "SKILL.md"
     if skill.is_file():

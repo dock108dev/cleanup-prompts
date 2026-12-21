@@ -149,11 +149,7 @@ For a changed planner/aggregate/reporting path, exercise bounded synthetic cases
 
 Verify policy changes against established policy and retain candidate identity. If hosted execution is authorized and available, inspect required results on the exact final commit; otherwise state the limit. Local runner emulation does not prove GitHub's event/permission behavior. Do not push or activate a service just to obtain evidence without authorization.
 
-When a check fails, distinguish a new regression, pre-existing failure and unknown origin. Use a concrete hypothesis and a bounded discriminating check before rerunning. Repeated unchanged failure calls for different evidence or a specific blocker, not an unlimited retry loop. Complete independent in-scope fixes before requesting owner review. Never weaken an assertion/gate to end the loop.
-
-For prompt/documentation-only changes, validate links, consistency and text hygiene plus repository-mandated checks; no application or hosted matrix is implied. Describe a realistic request and expected do/skip/report behavior; exercise a disposable fixture when practical. Text validation alone cannot establish agent compliance.
-
-Review the final diff, preserve prior work, and update only documentation required by the requested change. Stop after supported in-scope repairs, integration and required verification are complete or a precise external blocker remains. No endless optimization or speculative integration backlog.
+Apply the [shared verification rules](playbook.md#verification-and-stopping). Use a concrete hypothesis and a bounded discriminating check before rerunning a failed job. For prompt changes, describe a realistic request and expected actions, skips and reporting. Exercise a disposable fixture when practical. Text validation alone cannot establish agent compliance.
 
 ## Handoff
 

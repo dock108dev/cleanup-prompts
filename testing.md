@@ -136,6 +136,6 @@ For selected runs, add **Why these tests ran**: change scope/base, mechanism, af
 
 ## Acceptance and handoff
 
-The defined scope is inspected, each reviewed case has a defensible purpose or a specific finding, important gaps are visible, supported repairs/pruning are verified, and any requested CI summary is implemented. Report audit coverage, behavior and expectation sources, retained protection, changes and reasons, actual checks/results, and remaining gaps. Separate local evidence from hosted CI and owner acceptance. Passing text checks on this prompt do not prove that a future agent will perform the audit correctly.
+In the [handoff](playbook.md#final-report), account for each reviewed case’s purpose or specific finding, the source of expectations, protection retained after pruning, verified repairs and any requested CI summary. Identify important gaps.
 
 Design references: the [test-pruning proposal](https://x.com/mazeincoding/status/2122718134679298058) motivates reviewing brittle, obsolete, and ineffective tests; it does not justify deleting every absence check or install a command. The [Claude Code verification article](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) informs observable flows, invariants, and independent references. Choose techniques for the target; workflow-policy governance belongs in the [CI prompt](ci.md).

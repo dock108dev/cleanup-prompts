@@ -2,6 +2,8 @@
 
 Bug reports, practical examples, and focused prompt improvements are welcome. Open an issue for a substantial change in scope or behavior before building it. Small fixes can go straight to a pull request.
 
+Use the [prompt feedback template](.github/ISSUE_TEMPLATE/prompt-feedback.md) for regressions, unclear instructions and behavior worth keeping. Partial reports are welcome. Send sensitive reports privately through the [security policy](.github/SECURITY.md).
+
 ## Make a change
 
 1. Fork and clone the repository, then create a topic branch.
@@ -36,4 +38,4 @@ The maintainer reviews scope, correctness, portability, and verification. Contri
 
 Be respectful, explain disagreements with evidence, and keep discussion about the work. Harassment, personal attacks, and disclosure of private information are not welcome; maintainers may moderate such contributions.
 
-By submitting a contribution, you agree that it is provided under this repository's [MIT License](LICENSE). Submit only material you have the right to share. For security-sensitive reports, use [security policy](.github/SECURITY.md) rather than a public issue.
+By submitting a contribution, you agree that it is provided under this repository's [MIT License](LICENSE). Submit only material you have the right to share.

@@ -1,34 +1,10 @@
-Abend Handling Implementation Prompt
+# Error handling and recovery
 
-You are the engineer assigned to harden error handling for this source tree.
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
-Work from the code in front of you. Build an understanding of how failures move through the application, implement the appropriate changes, write the docs an engineer needs to operate this behavior, and run the relevant validation before handing it back.
+Trace failures through the affected paths. Preserve deliberate resilience and make unexpected failures visible to operators. Follow project conventions for logging, telemetry and tests.
 
-## Scope and working approach
-
-- Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
-- Before editing, read the current README, relevant tracker, candidate identity, Git status, and applicable maintenance decisions. Check supported modes and existing work so the pass builds on the current project.
-- Preserve unrelated changes, evidence, editable masters, owner data, frozen builds, and prepared review artifacts. Do not reset, discard, commit, push, publish, or release without authorization. If a review candidate must remain fixed, work separately and identify the resulting source changes.
-- Existing authorization carries forward. This prompt alone does not authorize live collection, provider spending, owner-data access or migration, signed builds, or external operations.
-- Do not ask permission for routine fixes or create an exhaustive change ledger. Summarize routine work briefly; explain complicated changes, their reason, effect, and remaining uncertainty. When a change requires an unresolved product or architecture decision, report a concrete follow-up and continue independent work.
-
-## Objective
-
-Make production-path error handling explicit, observable, and appropriate.
-
-By the end of this work:
-- Deliberate resilience remains in place.
-- Risky silent failure paths are tightened.
-- Expected non-fatal failures have clear handling, telemetry, and tests where appropriate.
-- Production behavior is observable enough for debugging and operations.
-- Documentation describes the implemented behavior as the current source of truth.
-- The repo builds, tests, and passes relevant checks.
-
-## Scope
-
-Inspect the full repository for patterns including:
-
-### Exception and error handling
+## Exception and error handling
 - broad catches
 - catches that log and continue
 - catches that return empty, falsey, default, or cached values
@@ -38,7 +14,7 @@ Inspect the full repository for patterns including:
 - API handlers that return generic success or generic failure wrappers
 - background jobs, schedulers, and workers that consume failures without escalation
 
-### Logging and observability
+## Logging and observability
 - logs downgraded from error to warning/info/debug
 - logs emitted only in certain runtime modes
 - hidden stack traces
@@ -47,7 +23,7 @@ Inspect the full repository for patterns including:
 - telemetry, metrics, or alert suppression
 - places where repeated failures are hard to distinguish from success
 
-### Runtime suppression
+## Runtime suppression
 - warning filters
 - lint, type, or static-analysis suppressions
 - deprecation suppression
@@ -55,7 +31,7 @@ Inspect the full repository for patterns including:
 - no-op behavior
 - optional dependency guards
 
-### Resilience and fallback behavior
+## Resilience and fallback behavior
 - retries
 - fallback values
 - degraded mode paths
@@ -66,7 +42,7 @@ Inspect the full repository for patterns including:
 - circuit breakers
 - health checks that treat failures as soft failures
 
-### Cancellation, shutdown and recovery
+## Cancellation, shutdown and recovery
 - cancellation propagation and bounded task/process shutdown
 - resource ownership and cleanup failures that can mask the original error
 - partial writes, transaction boundaries, crash recovery and duplicate retries
@@ -75,7 +51,7 @@ Inspect the full repository for patterns including:
 
 Review broad catches in context, including ownership boundaries and existing recovery behavior. Narrow them when that fixes a demonstrated problem; do not remove deliberate handling merely because a catch is broad.
 
-### Environment-specific strictness
+## Environment-specific strictness
 - production and non-production behavior differences
 - debug-mode checks
 - test-mode strictness
@@ -84,7 +60,7 @@ Review broad catches in context, including ownership boundaries and existing rec
 
 ## Implementation Requirements
 
-For each meaningful issue you find, implement the most appropriate outcome:
+For each meaningful issue, choose the appropriate response.
 
 1. Keep healthy resilience
    - Preserve the behavior.
@@ -106,7 +82,7 @@ For each meaningful issue you find, implement the most appropriate outcome:
    - Make repeated failures diagnosable.
 
 4. Remove unused fallback behavior
-   - Delete unused suppression paths.
+   - Confirm [retirement](ssot.md#classify-removal-candidates) before deleting apparently unused recovery paths.
    - Remove no-op code that hides real behavior.
    - Correct comments that describe behavior inaccurately.
 
@@ -174,30 +150,6 @@ Also inspect:
 - health checks
 - integration clients
 
-## Validation Requirements
+## Verify and report
 
-Keep validation lightweight and proportional to the change:
-- Inspect the simplest relevant CI or project commands. For code changes, run the affected component's basic compile/build or type/syntax check and relevant unit tests. Use existing commands and environments; install dependencies only if needed.
-- For documentation-only changes, check the edited text, links, referenced paths and commands against the repository. No application build or test suite is required unless executable behavior changed.
-- Do not automatically run the full CI matrix, integration or end-to-end suites, browser walkthroughs, live smoke tests, security campaigns, packaging or signing. Add a focused check only when a changed behavior or observed failure makes it necessary.
-- Inspect command side effects before execution. Use disposable synthetic state when tests write data; do not touch owner state or trigger external operations through a validation command without existing authorization.
-- Use available baseline results; if a check fails, distinguish an existing failure from a regression. Fix regressions from this pass. Once the basic checks pass, stop unless new evidence justifies more testing.
-- Report the checks actually run and their results, with material untested limits. Do not claim unrun checks passed or equate technical checks with owner acceptance, artifact qualification, or release approval.
-
-## Final Response
-
-Include:
-- Summary of implemented changes.
-- The most important failure-handling issues found and how they were resolved.
-- Intentional suppressions retained and why they are acceptable.
-- Documentation updates made.
-- Tests and checks run, with results.
-- Remaining risks or follow-up items that should be handled separately.
-
-## Engineering Guidance
-
-- Distinguish healthy resilience from dangerous silent failure.
-- Preserve deliberate resilience where it is correct and observable.
-- Prefer narrow, targeted fixes over broad rewrites.
-- Follow existing project patterns for logging, errors, telemetry, tests, and docs.
-- When a risky behavior needs product or architecture input, record a clear follow-up in the appropriate docs or issue-tracking surface used by the repo.
+Exercise the relevant failure and recovery paths under the [shared verification rules](playbook.md#verification-and-stopping). Check the caller’s result and operator diagnostics, including redaction. Explain the important failures and why each retained suppression is safe.

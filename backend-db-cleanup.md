@@ -1,16 +1,16 @@
-Review and improve this product's backend and data layer at the end of a sprint. Leave the system easier to reason about, reliable under failure and retry, efficient at its expected workload, and maintainable by the next engineer. Implement supported fixes, verify affected behavior, and leave a concise handoff of consequential work that remains.
+# Backend and database cleanup
+
+Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 
 Use three perspectives together: a backend engineer following requests and jobs, a database engineer checking integrity and access patterns, and an operator diagnosing failures and recovering service. Work from the actual implementation and product requirements. Apply only the sections relevant to this system; a local SQLite application does not need a distributed-service architecture.
 
 ## Establish the current system and scope
 
-Read repository instructions, the README, active handoff/tracker, runtime and storage contracts, migration history, maintenance decisions, and working-tree status. Identify supported database engines and versions, entry points, background workers, external integrations, and validation commands. Distinguish source, installed applications, active databases, and frozen review builds.
+Review runtime and storage contracts and migration history. Identify supported database engines and versions, entry points, background workers, external integrations, and validation commands. Distinguish source, installed applications, active databases, and frozen review builds.
 
-For a focused request, trace the affected operation and its dependencies. For a broad review, trace two or three representative paths, including a critical write and an important read or background job where present. Follow input validation, authorization, domain rules, storage, external effects, and the result exposed to callers. Include a failure or retry path. Review sprint changes and their shared dependencies without limiting the review to changed lines. Give a brief scope update and proceed with routine decisions.
+For a focused request, trace the affected operation and its dependencies. For a broad review, trace two or three representative paths, including a critical write and an important read or background job where present. Follow input validation, authorization, domain rules, storage, external effects, and the result exposed to callers. Include a failure or retry path. Review sprint changes and their shared dependencies without limiting the review to changed lines.
 
-Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Preserve intended domain behavior, public contracts, private state, unrelated changes, and retained evidence. Fix demonstrated bugs and localized maintenance problems directly. For unresolved product decisions, broad architecture changes, or incompatible contract changes, prepare a concrete follow-up and continue independent work. Do not introduce new infrastructure, frameworks, or abstractions merely to satisfy this prompt.
-
-Carry forward existing authorization. This prompt alone does not authorize accessing or modifying owner/production data, running production migrations or maintenance, live collection, provider spending, deployment, or replacing installed/frozen builds. Source-level migration repairs and tests on disposable synthetic databases are in scope. Inspect connection targets and command side effects before running validation. Do not commit or push without authorization.
+Keep source-level migration repairs and disposable synthetic database tests within the requested scope. Flag incompatible contract changes for a decision. Avoid introducing infrastructure, frameworks or abstractions solely to satisfy this prompt.
 
 ## Preserve data meaning and integrity
 
@@ -77,20 +77,10 @@ Use existing project checks and a disposable synthetic environment. Confirm that
 
 Run focused checks for changed behavior: successful reads/writes, rejected invalid data, rollback after failure, duplicates/retries, concurrency, migration from supported prior state, or cancellation/restart as applicable. Add regression tests for demonstrated bugs and important invariants. Prefer observable outcomes over tests that merely mirror implementation details.
 
-Run relevant formatting, static checks, and affected tests. Broaden validation when shared contracts, migration behavior, or an observed failure justify it. Do not automatically run every suite or a release campaign. Reuse credible baseline evidence, distinguish existing failures from regressions, and fix regressions introduced by this pass. Never weaken assertions, disable constraints, or increase timeouts solely to get a green result.
-
-For documentation-only changes, check text, links, paths, and commands; no application build is required. If an engine or environment is unavailable, complete independent source-supported fixes and identify the specific unverified behavior. Passing unit tests alone does not establish performance, recovery, or production readiness.
+Follow the [shared verification rules](playbook.md#verification-and-stopping). Include relevant formatting and static checks. Broaden for shared contracts and migration risk. Never weaken assertions, disable constraints or increase timeouts solely for a passing result. Identify engine-specific gaps. Passing unit tests alone cannot establish performance, recovery or production readiness.
 
 ## Leave a maintainable result
 
-Update existing storage/runtime contracts, migration guidance, configuration examples, and operating instructions only where the implementation or findings require it. Keep one current explanation of each rule. Add consequential unfinished work to the existing tracker with a concrete outcome and verification step; do not create a parallel audit backlog or exhaustive checklist report.
+Update existing storage/runtime contracts, migration guidance, configuration examples, and operating instructions only where the implementation or findings require it. Keep one current explanation of each rule. When tracker updates are in scope, use the existing tracker with a concrete outcome and verification step.
 
-Return a short handoff covering:
-
-- The most consequential fixes and the behavior or maintenance burden they improve.
-- Checks actually run, the database engine and disposable environment used where relevant, and any matched performance evidence.
-- Schema/data compatibility and recovery implications for changes made; state whether any real database was accessed or changed.
-- Remaining risks, blocked verification, and concrete follow-ups, prioritized by impact.
-- Actual source, commit/push, migration, installation, and deployment status. Technical verification does not establish owner acceptance or release approval.
-
-Call the pass complete only for the reviewed scope and verified outcomes. If nothing warrants changing, say so with the evidence and material limits; do not manufacture cleanup work.
+In the [handoff](playbook.md#final-report), identify the database engine, disposable environment, matched performance evidence and schema compatibility or recovery implications. State whether any real database was accessed or changed and whether migrations ran.
