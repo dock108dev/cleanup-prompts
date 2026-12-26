@@ -21,7 +21,7 @@ class DistributionTests(unittest.TestCase):
         metadata, body = template[4:].split("\n---\n", 1)
         for field in ("name", "about"):
             self.assertRegex(metadata, rf"(?m)^{field}: \S")
-        self.assertIn("https://github.com/dock108dev/cleanup-prompts/security/policy",
+        self.assertIn("https://github.com/dock108dev/dock108-engineering/security/policy",
                       LINK.findall(markdown_prose(body)))
 
     def test_standalone_prompts_link_to_shared_scope(self):

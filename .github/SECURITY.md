@@ -6,7 +6,7 @@ Security fixes target the current `main` branch. Older commits and local copies 
 
 ## Report a vulnerability privately
 
-Use [GitHub private vulnerability reporting](https://github.com/dock108dev/cleanup-prompts/security/advisories/new) for unsafe instructions, permission-boundary failures, exploitable workflow behavior, or accidental exposure of sensitive information.
+Use [GitHub private vulnerability reporting](https://github.com/dock108dev/dock108-engineering/security/advisories/new) for unsafe instructions, permission-boundary failures, exploitable workflow behavior, or accidental exposure of sensitive information.
 
 Include the affected commit, a minimal reproduction with synthetic data, the expected boundary, and the observed impact. Do not include credentials, private repository contents, or customer data. Avoid public issues or pull requests containing an unremediated exploit or secret.
 

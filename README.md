@@ -1,8 +1,8 @@
-# Cleanup prompts
+# Dock108 Engineering
 
-[![Validate](https://github.com/dock108dev/cleanup-prompts/actions/workflows/validate.yml/badge.svg)](https://github.com/dock108dev/cleanup-prompts/actions/workflows/validate.yml)
+[![Validate](https://github.com/dock108dev/dock108-engineering/actions/workflows/validate.yml/badge.svg)](https://github.com/dock108dev/dock108-engineering/actions/workflows/validate.yml)
 
-A reusable cleanup harness for coding agents. One entry point inspects a project's current state, selects relevant maintenance prompts, makes scoped repairs, verifies them, and stops when the agreed work is complete.
+Engineering guidance for coding agents, including the original cleanup harness. One entry point inspects a project's current state, selects relevant maintenance prompts, makes scoped repairs, verifies them, and stops when the agreed work is complete.
 
 The shared process lives here. Your target repository supplies its own instructions, product constraints, and verification commands. These are Markdown instructions, not an autonomous service or a guarantee that an agent will find every defect.
 
@@ -11,12 +11,12 @@ The shared process lives here. Your target repository supplies its own instructi
 Clone this repository somewhere outside the project you want to clean up:
 
 ```sh
-git clone https://github.com/dock108dev/cleanup-prompts.git
+git clone https://github.com/dock108dev/dock108-engineering.git
 ```
 
 In your target project's chat, give the agent the actual path to this clone:
 
-> Read harness.md in my cleanup-prompts clone at PATH_TO_CLONE, then run the cleanup harness for this target repository.
+> Read harness.md in my dock108-engineering clone at PATH_TO_CLONE, then run the cleanup harness for this target repository.
 
 Start with [the coordinator](harness.md); it follows [the playbook](playbook.md) and loads only the applicable prompts. An agent needs access to both repositories. For agents without local file access, provide the coordinator, playbook, and relevant prompt contents along with the target's files and instructions.
 
@@ -26,8 +26,8 @@ On macOS or Linux, clone once and link the whole repository into your personal s
 
 ```sh
 mkdir -p "$HOME/.local/share" "$HOME/.agents/skills"
-git clone https://github.com/dock108dev/cleanup-prompts.git "$HOME/.local/share/cleanup-prompts"
-ln -s "$HOME/.local/share/cleanup-prompts" "$HOME/.agents/skills/cleanup-harness"
+git clone https://github.com/dock108dev/dock108-engineering.git "$HOME/.local/share/dock108-engineering"
+ln -s "$HOME/.local/share/dock108-engineering" "$HOME/.agents/skills/cleanup-harness"
 ```
 
 If you already have a clone, link its absolute path instead. Do not overwrite an existing skill directory. On Windows, or where symlinks are unavailable, copy the entire clone into your personal `.agents/skills/cleanup-harness` directory; keep the supporting Markdown files beside `SKILL.md`.
@@ -98,6 +98,6 @@ git diff --check
 
 CI checks local Markdown links, portable paths, skill metadata, text hygiene, and the validator's behavior. Its Actions summary explains each check's purpose and actual result, with limits stated beside the results. It does not evaluate an agent's actual cleanup quality or the availability of external websites.
 
-Report ordinary bugs through [GitHub issues](https://github.com/dock108dev/cleanup-prompts/issues). Report security issues privately as described in [security policy](.github/SECURITY.md). Repository protection policy is documented in [the maintainer guide](.github/MAINTAINERS.md).
+Report ordinary bugs through [GitHub issues](https://github.com/dock108dev/dock108-engineering/issues). Report security issues privately as described in [security policy](.github/SECURITY.md). Repository protection policy is documented in [the maintainer guide](.github/MAINTAINERS.md).
 
 Licensed under the [MIT License](LICENSE).
