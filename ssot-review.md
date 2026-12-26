@@ -52,7 +52,7 @@ Use monotonic elapsed time within a component and timestamped handoffs across co
 
 ## 4. Build and reconcile both inventories
 
-Maintain one target-owned coverage register and an evidence index that can be updated across passes. Reuse the target's tracker or review artifacts. Pin the baseline so that new or changed paths can be identified later.
+Keep the coverage register and evidence index in the response for [read-only work](playbook.md#protect-audit-inputs). When updates are authorized, reuse the target's tracker or review artifacts across passes. Pin the baseline so that new or changed paths can be identified later.
 
 **Start from product entry points.** Walk the product and reconcile what is visible against route and screen definitions, buttons and menus, deep links, requests and prompts, account and feature modes, imports and exports, notifications, read-only opens, and background work that changes something the user sees. Give each distinct trigger and outcome path a flow row. Group routes only when they share authority, timing boundaries, and outcome behavior, and verify that each surface consumes the expected version.
 
@@ -72,7 +72,7 @@ Reconcile route/action definitions with the flow register and write paths with t
 
 After the pilot, review flows with the same dependencies together. Prioritize decisions users act on, high-volume paths, shared data owners, then infrequent routes and historical/recovery paths. Reuse evidence for a shared upstream boundary only when the candidate, input/version, behavior, timing boundary, and environment match the claim. Prove each consumer's version selection and screen independently.
 
-For each exercised branch retain one evidence record in the target's existing evidence location. Include the following in a form a reviewer can retrieve after the run:
+Include one evidence record per exercised branch in the response or authorized evidence location. Include the following in a form a reviewer can retrieve after the run:
 
 - **Setup:** flow and branch, candidate and dirty inputs, environment, timestamp, trigger, expected outcome, and repro command or steps.
 - **Identity:** accepted process ID, attempt IDs and commit result, and any separate producer or consumer process references.
@@ -82,4 +82,4 @@ For each exercised branch retain one evidence record in the target's existing ev
 
 Mark each proof dimension for each required branch as `proven`, `defect`, `unverified`, `blocked`, or `not applicable` with a reason. A detected defect needs evidence of the incorrect behavior. An unverified item names the missing evidence. A blocked item identifies the dependency that prevents collecting it. Summarize denominators separately for flows, branch cases, and data sets, with open rows linked to the evidence or action. A reviewed flow can have findings. Full proof requires the inventories to reconcile, all applicable branches and data lineages to carry evidence at the claimed level, and no unexplained gaps in identity, lineage, or timing. State the result per environment and candidate.
 
-At closeout, identify the first missing or incorrect handoff in each open flow and its effect on the user. If repairs were requested, finish and verify the supported work, then carry unresolved dependencies into the tracker. On later passes, reopen affected rows when intake, producers, rules, schema, cache policy, job scheduling, delivery, or rendering changes. Add newly discovered flows and data sets, retain equivalent evidence where justified, rerun the changed journeys, and reconcile the inventories again.
+At closeout, identify the first missing or incorrect handoff in each open flow and its effect on the user. If repairs were requested, finish and verify the supported work. Include unresolved dependencies in any authorized tracker update. On later passes, reopen affected rows when intake, producers, rules, schema, cache policy, job scheduling, delivery, or rendering changes. Add newly discovered flows and data sets, retain equivalent evidence where justified, rerun the changed journeys, and reconcile the inventories again.

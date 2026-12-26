@@ -64,6 +64,10 @@ With a clean tree and no named range, expect bounded triage. A full audit consid
 
 ## Prompt catalog
 
+- [Engineering review](engineering-review.md) for substantial plans, implementation choices and lead prompts. Try “Challenge this migration plan and draft the assignment. No edits.”
+- [Product verification](product-verification.md) for an observable outcome. Try “Verify that I can open the first search result and use its details.”
+- [Weekly maintenance](weekly.md) for explicitly requested dependency work across selected repositories. Configure authority privately. No background maintenance runs.
+
 - [Repository cleanup](cleanup.md): structure, readability, file-size review, ignores, and tracked artifacts.
 - [Documentation](docs.md): current documentation, comments, links, and documented workflows.
 - [Full documentation review](docs-review.md): verify reader journeys, authoritative claims, and published surfaces, starting with the [Predict configuration pilot](docs-review-predict-pilot.md).

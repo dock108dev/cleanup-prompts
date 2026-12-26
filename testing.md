@@ -68,7 +68,7 @@ Choose verification from the claim and the likely failure, using existing tools 
 | Method | Useful when / evidence limit |
 | --- | --- |
 | Focused unit or component test | A calculation, branch, state transition, or interface has a precise expected outcome. Exercise the relevant implementation; state any mocked boundary. |
-| Actual supported user flow | The claim concerns wiring, UI interaction, persistence across steps, or startup/install behavior. Run the application through the normal entry point with disposable state; a helper call alone cannot prove the flow. |
+| Actual supported user flow | The claim concerns wiring, UI interaction, persistence across steps, or startup/install behavior. Use [product verification](product-verification.md) from the normal entry point through the next useful action. Helper calls alone cannot prove the flow. |
 | Property or invariant check | Many valid inputs should preserve a rule such as import idempotence, balance conservation, or round-trip consistency. Derive the rule independently, bound generation, and retain a reproducible failing example. Do not invent a property the product does not promise. |
 | Differential check | A refactor, optimization, or replacement should preserve established behavior. Compare representative inputs against a justified reference or unchanged baseline, isolating intended differences. Agreement can reproduce an old bug and cannot alone establish correctness. |
 
@@ -120,15 +120,9 @@ Qualify the selector with bounded disposable examples: a leaf change, a shared d
 
 ## 5. Explain results at a glance
 
-Implement the [CI summary requirements](ci.md) in the actual workflow or reporter when the user requests reporting changes. Verify its emitted output. In an audit describe gaps in the handoff. A selector or test repair leaves unrelated reporting untouched. Lead with **What was tested and why it matters**, before counts and coverage:
+Lead with what was tested and why it matters. Use the [CI behavior summary and evidence rules](ci.md#7-report-what-ran-what-it-protects-and-what-it-cost) for reported groups, outcomes and gaps. Label simulations and limits. Never infer live operation or product readiness from a mock or offline pass.
 
-| Behavior checked | Actual result | Why it matters | Evidence / limit |
-| --- | --- | --- | --- |
-| `<plain-language scenario and expected outcome>` | `<PASS / FAIL / SKIPPED / CANCELLED / NOT RUN>` | `<consequence prevented>` | `<test/report link; important boundary>` |
-
-Use a handful of meaningful groups, with detail available in linked results. Derive outcomes from the current run's reports or exact check outcomes; descriptions explain purpose but cannot establish a pass. If only suite-level evidence exists, report at that level and label it. A group with failed, skipped, missing, or unrun required cases must not appear as an unqualified PASS. Static analysis and builds remain separate from behavioral tests.
-
-Include a short **Gaps and limits** section for important untested behavior, skipped cases and reasons, simulated boundaries, and environments not exercised. Keep detailed counts, coverage, timing, and diagnostics below the behavior summary. Never translate a mocked or offline pass into a claim about live operation or overall product readiness.
+For requested CI reporting changes, verify the actual workflow or reporter output. In audits describe gaps in the handoff. A selector or test repair leaves unrelated reporting untouched.
 
 For pruning, summarize what was removed or consolidated, why it had low value, and where still-required behavior remains protected. Link the review map or diff for detail. Separate demonstrated defect detection from inspection and execution alone. Report measured runtime or maintenance improvements only when comparable evidence exists; fewer test lines do not establish a faster or safer suite.
 
