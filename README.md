@@ -22,6 +22,8 @@ Start with [the coordinator](harness.md); it follows [the playbook](playbook.md)
 
 ## Install as a Codex skill
 
+For isolated versions, rollback and optional macOS automatic updates, use the [verified installer](docs/install.md). The traditional linked installation remains available.
+
 On macOS or Linux, clone once and link the whole repository into your personal skills directory:
 
 ```sh
@@ -100,7 +102,7 @@ python3 -m unittest discover -s tests -v
 git diff --check
 ```
 
-CI checks local Markdown links, portable paths, skill metadata, text hygiene, and the validator's behavior. Its Actions summary explains each check's purpose and actual result, with limits stated beside the results. It does not evaluate an agent's actual cleanup quality or the availability of external websites.
+CI checks the exact distribution, local Markdown links, portable paths, skill metadata, text hygiene, and the validator's behavior. Its Actions summary explains each check's purpose and actual result, with limits stated beside the results. It does not evaluate an agent's actual cleanup quality or the availability of external websites.
 
 Report ordinary bugs through [GitHub issues](https://github.com/dock108dev/dock108-engineering/issues). Report security issues privately as described in [security policy](.github/SECURITY.md). Repository protection policy is documented in [the maintainer guide](.github/MAINTAINERS.md).
 

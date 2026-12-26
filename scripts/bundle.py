@@ -69,6 +69,9 @@ def check_export(root, commit=None):
             if not (out / name).is_file():
                 raise ValueError(f"Missing exported check: {name}")
         subprocess.run([sys.executable, "-I", "scripts/validate.py"], cwd=out, check=True)
+        if (out / "distribution.txt").is_file():
+            from release import inventory
+            print("Distribution sha256=" + inventory(out), flush=True)
         # Isolated Python excludes both PYTHONPATH and the current directory.
         subprocess.run([sys.executable, "-I", "-c",
                         "import sys, unittest; sys.path.insert(0, '.'); unittest.main(module=None)",

@@ -22,7 +22,7 @@ Python 3.10+ and Git are sufficient; no third-party packages are required. For a
 
 ### Check the proposed distribution
 
-From a trusted clone, review the staged diff and file list, then run one or both checks as appropriate.
+From a trusted clone, review the staged diff and file list. For file additions or removals update the tracked inventory with `git ls-files | LC_ALL=C sort > distribution.txt` after staging the intended paths. Inspect the inventory for private or stray files and stage it. Run the [evaluation tests](evaluations/README.md) and check the applicable exports.
 
 ```sh
 git diff --cached --check
