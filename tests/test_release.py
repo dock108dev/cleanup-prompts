@@ -112,7 +112,9 @@ class Release(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.check(lambda *_: self.fail("downloaded"))
                 self.assert_active("old")
-        for key, value in [("/rules/branches/main", []), (f"/commits/{self.new}/pulls", [])]:
+        for key, value in [("/rules/branches/main", []),
+                           ("/rules/branches/main", [dict(type="workflows")]),
+                           (f"/commits/{self.new}/pulls", [])]:
             self.records = evidence(self.new)
             self.records[key] = value
             with self.assertRaises(ValueError):

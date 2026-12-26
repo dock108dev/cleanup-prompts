@@ -62,8 +62,11 @@ def qualify(get, sha):
                if p["merge_commit_sha"] == sha and p["merged_at"]]
     require(len(matches) == 1 and merged(get, matches[0]["number"]) == sha,
             "no unique owner-merged PR for main")
+    rules = get("/rules/branches/main")
+    require(not any(rule["type"] == "workflows" for rule in rules),
+            "required workflows changed")
     checks = {(c["context"], c["integration_id"])
-              for r in get("/rules/branches/main") if r["type"] == "required_status_checks"
+              for r in rules if r["type"] == "required_status_checks"
               for c in r["parameters"]["required_status_checks"]}
     require(checks == {("validate", 15368)}, "required checks changed or unavailable")
     runs = get(f"/actions/workflows/{WORKFLOW}/runs?event=push&branch=main&head_sha={sha}")

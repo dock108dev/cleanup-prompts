@@ -44,4 +44,4 @@ gh api --paginate --slurp "repos/$repo/actions/runs?head_sha=$tip&per_page=100" 
 python3 -I scripts/weekly.py "$repo" "$id" "$branch" --sync "$tip"
 ```
 
-Check both sides of each pipeline and confirm pagination is complete. Investigate mismatches before proceeding. The helper compares supplied evidence and inspects local Git state for sync. It cannot authenticate input, inspect compatibility or protections, establish job coverage, or grant permission. A successful preflight still requires the checks above.
+Review Git configuration, filters and submodules before the local preflight. Check both sides of each pipeline and confirm pagination is complete. Investigate mismatches before proceeding. The helper compares supplied evidence and inspects local Git state for sync. It cannot authenticate input, inspect compatibility or protections, establish job coverage, or grant permission. A successful preflight still requires the checks above.

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts import weekly
 
@@ -111,6 +112,10 @@ class WeeklySyncTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve()
+        isolated = patch.dict(os.environ, {"HOME": str(self.root / ".git/home"),
+                                           "XDG_CONFIG_HOME": str(self.root / ".git/config-dir")})
+        isolated.start()
+        self.addCleanup(isolated.stop)
         self.repo = REPO | {"path": str(self.root)}
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")

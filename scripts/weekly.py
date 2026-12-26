@@ -107,7 +107,8 @@ def sync(entry, branch, tip):
     require(entry["authority"] == "merge", "sync outside policy")
     revision(tip)
     root = Path(entry["path"]).expanduser().resolve()
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")
+           or k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_NOSYSTEM")}
     env.update(GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
 
     def git(*args):

@@ -1,6 +1,6 @@
 # Dock108 Engineering delivery plan
 
-**Decision date** — December 25, 2026. **Status** — Implementation tracked on GitHub. The linked issues carry current review and verification evidence.
+**Decision date** — December 25, 2026. **Status** — Integrated in [PR 22](https://github.com/dock108dev/dock108-engineering/pull/22). See [paired results](../../evaluations/RESULTS.md) and the linked issues for review and verification evidence. Merge and subsequent main validation remain separate checkpoints.
 
 ## What changes for users
 
