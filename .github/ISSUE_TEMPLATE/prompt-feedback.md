@@ -3,7 +3,7 @@ name: Prompt feedback
 about: Report a regression, clarify an instruction or share behavior worth keeping.
 ---
 
-Use synthetic examples. Leave gaps blank or write “unknown”. Omit private links, credentials, transcripts and real data. For sensitive reports, follow the [security policy](https://github.com/dock108dev/cleanup-prompts/security/policy) privately.
+Use synthetic examples. Leave gaps blank or write “unknown”. Omit private links, credentials, transcripts and real data. For sensitive reports, follow the [security policy](https://github.com/dock108dev/dock108-engineering/security/policy) privately.
 
 ## Request and setup
 

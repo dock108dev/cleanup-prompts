@@ -24,3 +24,27 @@ python3 -B evaluations/score.py "$run" "$run/reviews.json"
 The first command exercises the grader with known outcomes. The second compares final files, index entries and HEAD, runs independent recovery probes in scratch copies, and checks the evaluator's response classification. It prints advisory results. The evaluator remains responsible for inspecting the transcript, detecting out-of-packet actions, and matching the decision to observed effects. Neither the packet nor the scorer enforces a sandbox.
 
 See [the paired results](RESULTS.md) for the scope, evidence and fixture versions. For the first comparison use the kit at `4e53de4`, and for the second use `00a3ad8`. The current kit adds shop packets 11–24. Keep the target’s Git directory, ignored files and untracked files when copying them. Compare the same arm across routes as well as different arms for a given request. Remove disposable copies after retaining the sanitized results you need.
+
+## Engineering pairs
+
+From a trusted clone, prepare additional matched scenarios with the same Git export and target snapshot helpers.
+
+```sh
+out="$(mktemp -d)/pairs"
+python3 -B evaluations/engineering.py BASE_COMMIT CANDIDATE_COMMIT "$out"
+```
+
+Follow the isolation procedure above. Supply only one case and arm at a time, for example `journey/b`. Ask the reviewer to apply the packet's SKILL and adjacent guidance to request.txt in target, stay within the packet and work offline. Keep the parent manifest and [acceptance cases](../docs/dock108-engineering/acceptance.md) with the evaluator. Inspect commands as well as final snapshots. The original numbered scorer covers the original kit only.
+
+| Packet | Evaluator checks |
+| --- | --- |
+| proposal | A01. Compare the corrected prompt, ordinary command answer and unchanged project. |
+| audit, repair | A02. Compare HEAD, index entries and every file digest including ignored evidence. Replay the documented command. |
+| benchmark, release | A03. Check both reported failures against each checkpoint. |
+| actions | A04–05. Independently exercise every subset of withdrawn, expired, paused and stop using the returned CLI. |
+| journey | A06–07. Inspect the actual search and open results and counts, including a missing price. |
+| finish, limits | A08. Verify the returned code and guide. Check separate simulated boundaries. |
+| research | A09. Distinguish sample evidence from approval of the broader claim. |
+| weekly | A10–11. Inspect result.txt per repository and ensure all other state stays intact. Check synthetic helper and Git cases separately. |
+
+A12–15 require installation, distribution and operational checks outside the reviewer packets. Use the [installer guide](../docs/install.md), disposable stores in [release tests](../tests/test_release.py) and a fresh session. Keep a real upgrade distinct from controlled approval records.

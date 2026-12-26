@@ -1,10 +1,14 @@
-# Cleanup harness playbook
+# Shared engineering playbook
 
 ## Scope and mode
 
-Use this playbook for both coordinated and standalone work. The target supplies product requirements, architecture, commands and acceptance criteria. For a direct request, use the named prompt with the [starting state](#establish-the-starting-state), [execution rules](#execute-a-bounded-pass), [verification](#verification-and-stopping) and [handoff](#final-report) below. Consult another domain only for an affected dependency. If a required rule is unavailable, preserve the target and report the missing guidance.
+The request defines scope and authority for coordinated and direct work. Carry forward current authorization and corrections. Selecting a guide adds expertise without widening permission. The target supplies its own requirements, instructions and commands. If required guidance is unavailable, preserve the affected work and report the gap.
 
-The request defines both breadth and permission to edit. Carry forward existing authorization. Instructions to implement, remove, document or report apply only within that boundary. Selecting another prompt adds expertise without expanding permission.
+- Keep discussion, investigation, planning and prompt drafting read-only unless changes are requested. Provide the requested answer or artifact. Use [engineering review](engineering-review.md) for consequential decisions and [product verification](product-verification.md) for user-facing claims. These routes do not trigger cleanup.
+- For repository work, check the relevant [starting state](#establish-the-starting-state), preserve [audit inputs](#protect-audit-inputs) and [existing work](#make-authorized-repairs). During implementation or remediation carry authorized work through [verification](#verification-and-stopping) and [handoff](#final-report). Consult other domains only for affected dependencies.
+- **Stop** ends the assignment immediately. Respect the agreed endpoint. Deployment alone grants no ongoing monitoring authority. For requested monitoring, honor the specified window and limits.
+
+### Cleanup requests
 
 | Request | Breadth | Action |
 | --- | --- | --- |
@@ -18,9 +22,9 @@ The request defines both breadth and permission to edit. Carry forward existing 
 
 An explicitly named prompt, directory, issue, or subsystem narrows the work unless the user says otherwise. A larger scope expands coverage, not permission to change product behavior or perform external actions.
 
-While the owner is the sole customer, UI/UX redesign, visual polish, persona or usability studies, and design acceptance are out of scope unless explicitly requested. Excluding work from this pass leaves active and future tasks intact. Do not revive archived design plans or use them as completion gates. Preserve existing application behavior and verify functional correctness, security, and recovery where the change requires it, including frontend behavior.
+Verify functional behavior, security and recovery where affected, including frontend behavior. Redesign, visual polish, usability studies and design acceptance require their own scope. Preserve future tasks and leave archived plans out of current gates.
 
-For a clean working tree with no requested range, perform a bounded read-only triage of repository instructions, manifests, workflows, documented checks, and obvious inconsistencies. Report that there is no local diff. Do not silently audit the whole repository, select an arbitrary previous commit, or manufacture edits. In cleanup mode, explain and fix concrete routine issues found during triage. Stop after checking those fixes. Defer unrelated findings instead of launching a broader review.
+For an ordinary cleanup request with a clean working tree and no named scope or range, perform a bounded read-only triage of repository instructions, manifests, workflows, documented checks, and obvious inconsistencies. Report that there is no local diff. Do not silently audit the whole repository, select an arbitrary previous commit, or manufacture edits. In cleanup mode, explain and fix concrete routine issues found during triage. Stop after checking those fixes. Defer unrelated findings instead of launching a broader review.
 
 ## Establish the starting state
 
@@ -62,19 +66,21 @@ Identify concrete issues and observable completion checks for the selected scope
 
 ### Protect audit inputs
 
-In audit-only mode, inspect and report findings and proposed fixes in chat. Leave all target contents, tracking and index entries untouched, including plans, fixtures, ignored evidence and generated reports. Run checks that could write in a disposable copy reflecting the relevant working inputs. If that is infeasible, report the unverified behavior. Do not edit and then restore the target.
+For read-only work, give findings and any requested evidence or proposed fixes in chat. Instructions to maintain trackers or save reports apply only where writing is authorized. Leave all target contents, tracking and index entries untouched, including plans, fixtures, ignored evidence and generated reports. Run checks that could write in a disposable copy reflecting the relevant working inputs. If that is infeasible, report the unverified behavior. Do not edit and then restore the target.
 
 ### Make authorized repairs
 
-In cleanup mode, make routine evidence-backed repairs directly. Preserve product intent, user data, unrelated edits, staged work, retained evidence, editable masters, installed builds and prepared review artifacts. Keep frozen builds intact. For a fixed candidate, work separately and identify the resulting source changes. Keep unrelated work in place, including future tasks. Change staging or tracking only where authorized. Do not reset, automatically stash, reformat unrelated files or stage all changes as preparation.
+When repairs are authorized, make routine evidence-backed fixes directly. Preserve product intent, user data, unrelated edits, staged work, retained evidence, editable masters, installed builds and prepared review artifacts. Keep frozen builds intact. For a fixed candidate, work separately and identify the resulting source changes. Keep unrelated work in place, including future tasks. Change staging or tracking only where authorized. Do not reset, automatically stash, reformat unrelated files or stage all changes as preparation.
 
 Shared prompt language about implementation remains bounded by this run's selected scope and audit-only setting. Do not turn a targeted CI change into a new integrations project or a structure review into an architecture rewrite. Record consequential out-of-scope discoveries as bounded follow-ups.
 
-The cleanup request alone does not authorize commits, pushes, signing, publication, release, deployment, access to owner or production data, live collection, migrations on real data, paid services, external operations or replacing installed builds. Complete independent local work before asking for a genuinely required decision; identify the exact blocked action and reason.
+A guide alone grants no authority for commits, pushes, signing, publication, release, deployment, access to private or production data, live collection, real migrations, spending, external operations or replacing installed builds. Respect authentication, spending ceilings and other permission boundaries. Reuse existing authorization within its limits.
 
 ## Verification and stopping
 
-Identify the source and checkpoint of a requirement before treating it as a blocker: observed merge rule, explicit local instruction, product/release requirement, or recommendation. An inherited job or benchmark is not automatically an owner-approved acceptance gate. Preserve active requirements until an authorized policy change; explain which milestone they actually govern. New advisory checks must not silently become completion gates.
+Before treating a requirement as a blocker, identify its source, affected behavior and checkpoint. Distinguish explicit instructions, product rules, external contracts, security and data integrity obligations, and enforced repository checks from current implementation, existing tests and advice. Preserve active requirements until an authorized change. Report failed benchmarks. Advisory checks alone cannot block a milestone. Explain whether it affects review, merge, release or another milestone. For disputed rules use the [authority check](ssot.md#establish-authority).
+
+Before a costly run or new threshold, establish why it applies, what new evidence matters and the earliest sufficient stopping condition. For user-facing changes [verify the task](product-verification.md) at the level claimed.
 
 Use mandatory target checks at their required checkpoint and apply the selected prompts' specific checks.
 
@@ -88,15 +94,15 @@ Reuse trustworthy results for matching relevant inputs across prompts and agents
 
 Distinguish existing failures, regressions introduced here, and failures of unknown origin. Use available baselines or safe isolated comparisons; do not reset the working tree to establish one. Fix regressions from this pass. Inspect the final diff, including newly created files, for unintended changes and incomplete fixes.
 
-Stop when the selected areas have been covered, supported in-scope repairs are complete, required checks have passed, and no known in-scope blocker remains. Do not start another round looking for increasingly subjective improvements. A verified no-change result is valid.
+Before handoff, compare what remains with the agreed outcome. An intermediate fix is progress. Finish feasible authorized implementation, integration and checks, including independent work around blockers. If a necessary input, permission, environment or product decision is missing, identify the blocked action, effect and what would resolve it. Avoid repeating an unchanged request.
 
-If an essential command, environment, authorization, or product decision is missing, finish independent work and report the specific gap. Do not loop on an unchanged blocker, silently narrow coverage, or call incomplete work done. Broad audit coverage must identify areas actually inspected, any sampling, and limits; it is not proof of exhaustive correctness.
+Claim implementation complete only when the agreed work is finished, required checks for this milestone pass and no in-scope blocker remains. Preserve failed results and state unmet requirements. A verified no-change result is valid. An audit can finish with findings. Describe inspected scope, sampling and gaps. Leave optional polish for review.
 
 ## Final report
 
 Summarize routine work briefly. Explain consequential decisions, their effects and remaining uncertainty. Include the following as applicable.
 
-- **Scope and status:** target, mode, comparison/range if any, and `complete`, `blocked`, or `unverified`. Complete applies only to the defined cleanup or audit pass, not overall product readiness. An audit can complete with findings when the requested review coverage is complete; unmet required inspection stays blocked/unverified.
+- **Scope and status:** target, mode, comparison/range if any, and `complete`, `blocked`, or `unverified`. Limit completion to the agreed outcome. Unmet required inspection stays blocked or unverified.
 - **Routing:** selected prompts and reasons; concise reasons for skipped prompts. Group skips when the same reason applies.
 - **Result:** concrete changes, or prioritized audit findings with file/evidence references and practical impact. State explicitly when no changes were warranted.
 - **Verification:** lead with the behaviors actually checked, why they matter, actual outcomes, and important evidence limits; then commands/counts as useful detail. Include failures, skipped required checks, and uncertainty about pre-existing failures. For a test audit, report [discovery, mapping, assertion review, selection and execution](testing.md#reconcile-audit-coverage) separately, with gaps and sampling limits.

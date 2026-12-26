@@ -1,10 +1,10 @@
 ---
 name: cleanup-harness
-description: Run a shared cleanup harness for a target repository. Use for requests to run relevant cleanup prompts, scoped or broader repository cleanup, or a full cleanup audit using the shared process.
+description: Dock108 Engineering. Use for engineering reviews, substantial plans and lead engineering prompts, verifying product behavior, scoped or broad repository cleanup, relevant cleanup prompts, and full audits. Run weekly dependency maintenance only on explicit request.
 ---
 
-# Cleanup harness
+# Dock108 Engineering
 
-Read [harness.md](harness.md) beside this file and follow its linked playbook and prompt catalog. Resolve these files relative to this skill's installed directory, following a directory symlink to the shared clone when present. Load selected prompts at execution time rather than copying their instructions into the target repository.
+Use the user's current or named target. Work on this skill's own repository only when requested. Resolve the installed directory to its physical path once per assignment and read [harness.md](harness.md) and selected files from that same directory throughout. Leave the guidance in place outside the target.
 
-Use the user's current or named repository as the target. The skill's own repository is not the target unless explicitly requested. Preserve the requested breadth and audit-only versus implementation mode. If supporting files are missing, report the incomplete installation and ask for the shared clone's location; do not silently substitute a generic cleanup workflow.
+Preserve the requested mode, scope and authority. Report missing guidance and look for the intended installation before asking for its location. Never silently substitute a generic cleanup pass.

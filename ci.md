@@ -14,9 +14,9 @@ When GitHub access is available, inspect current required checks, rulesets, merg
 | --- | --- | --- | --- | --- |
 | `<observable contract>` | `<executable check>` | `<where it governs>` | `<current status>` | `<ruleset, instruction, product requirement, or recommendation; source>` |
 
-Distinguish an observed repository merge requirement, an explicit local checkpoint, a product/release requirement, an inherited workflow convention, and an engineering recommendation. A job existing in YAML does not establish that the owner made it a release gate. An active required check still governs current merges even if it looks redundant: preserve it until an authorized change to that contract is made. Explain the impact of any requirement that blocks completion or review.
+Apply the [shared gate rules](playbook.md#verification-and-stopping). A job in YAML documents an implementation. Verify which checks actually block merges, which must run locally and which govern release.
 
-The request determines which repository changes are authorized. Existing authorization carries forward; it does not by itself authorize commits, pushes, publishing, releases, account installation, new external uploads, paid services, repository settings, secrets, variables, environments, signing, production operations, or provider spending. Use disposable synthetic state for data-writing checks. Preserve unrelated dirty work, owner data, credentials, retained evidence, editable masters, and frozen candidates. Prepare concrete configurations around external blockers and continue independent engineering.
+Follow the [shared authority boundaries](playbook.md#make-authorized-repairs). A CI change by itself grants no authority to install accounts, change repository settings, secrets, variables or environments, or upload data to new services. Use disposable synthetic state for writes. Prepare concrete configurations around external blockers and continue independent engineering.
 
 ## 2. Measure a baseline and choose useful changes
 
